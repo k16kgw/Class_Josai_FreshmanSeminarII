@@ -30,7 +30,7 @@ project:
     - file: contents/8_numerical3_colab.md
     - file: contents/9_visualization.md
     - file: contents/10_test.md
-    # - file: contents/11_unix_editor.md
+    - file: contents/11_unix_editor.md
     # - file: contents/12_ai_game1.md
     # - file: contents/13_ai_game2.md
 
