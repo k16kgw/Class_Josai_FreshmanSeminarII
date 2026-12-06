@@ -2,10 +2,11 @@
 
 ### 到達目標
 
-- **ターミナルの操作**：現在の作業場所とファイルを確認し，目的のフォルダへ移動できる．
+- **コンピュータの操作環境**：OS・アプリケーション・ターミナル・シェルの役割と関係を説明できる．
+- **ターミナルの操作**：現在の作業場所とファイルを確認し，絶対パスや相対パスで目的のフォルダへ移動できる．
 - **テキストファイルの編集**：VimとVS Codeでファイルを開き，編集して保存できる．
-- **Pythonの実行**：作成したPythonファイルをターミナルから実行し，出力を確認できる．
-- **作業の記録**：編集前後の違いを確認し，実行方法と結果をMarkdownに記録できる．
+- **Pythonの実行**：Pythonファイルをターミナルから実行し，実行結果やエラーメッセージを確認できる．
+- **作業の検証と記録**：編集前後の違いと実行結果を確認し，実行手順や結果をMarkdownに記録できる．
 
 ### 前回の復習
 
@@ -20,9 +21,12 @@
 3. **編集と実行**：Pythonファイルをエディタで作成・保存し，ターミナルから実行する．
 4. **結果と変更点の記録**：出力と編集前後の差分を確認し，実行手順や確認結果をMarkdownにまとめる．
 
+- **授業内**：本文と演習1〜8に取り組む．`code` コマンドの設定，演習5のエラーの再現，演習8の編集・実行は時間に余裕があれば行う．
+- **授業後**：授業内で説明する課題1・2を提出期限までに完成させる．発展的課題は任意とする．
+
 | 既習事項 | 今回の使い方 |
 | --- | --- |
-| [第4回：ファイル操作](./4_file.md) | 相対パスの基準を `pwd` で確かめてからファイルを読み書きする |
+| [第4回：ファイル操作](./4_file.md) | 相対パスの基準となるフォルダを確認してからファイルを読み書きする |
 | [第7回：数値積分](./7_numerical2.md) | 区分求積法の関数を `.py` ファイルへ移して再利用する |
 | [第9回：可視化](./9_visualization.md) | Matplotlibの図を画像ファイルとして保存する |
 
@@ -42,12 +46,12 @@
 | **GUI** (Graphical User Interface) | ウィンドウ内のボタンやアイコンを操作する | ウィンドウやアイコンの変化を見る |
 | **CLI** (Command Line Interface) | コマンドと必要な引数を文字で入力する | 実行結果やエラーメッセージを文字で読む |
 
-**GUIとCLIで異なるのは操作方法であり，操作の対象となるファイルやフォルダは同じ**である．
+この例では**同じフォルダを異なる方法で操作している**．CLIでは操作をコマンドとして記録・再利用しやすく，複数の操作を組み合わせて自動化できる．
 
 ### ハードウェア・OS・アプリケーション
 
 - **ハードウェア**：コンピュータを構成する物理的な装置．
-- **OS** (Operating System)：ハードウェアやファイルへのアクセスを管理し，アプリケーションの実行を支える基本ソフトウェア．macOSやLinuxはUNIX系OSに含まれる．
+- **OS** (Operating System)：CPU・メモリ・ストレージなどの資源を管理し，プログラムの実行を支える基本ソフトウェア．macOSやLinuxを用いたUbuntuなどはUNIX系OSとして扱う．Linuxは厳密にはOSの中核部分である**カーネル**を指す．
 - **アプリケーション**：文書の編集やファイルの閲覧など，利用者の目的に応じた処理を行うソフトウェア．Finder，VS Code，ターミナルなどが該当する．
 
 ハードウェアのうち，次の三つは役割が異なる．
@@ -56,7 +60,7 @@
 - **メモリ**：プログラムの実行中に必要なデータを一時的に保持する．
 - **ストレージ**：ファイルやプログラムを長期的に保存する．
 
-図の三つの枠はコンピュータの階層を表す．VS Codeでファイルを保存するときの操作と処理を，利用者から下へたどる．
+図は役割を理解するために三つの階層に簡略化したモデルである．VS Codeでファイルを保存するときの処理を利用者から下へたどる．
 
 ![アプリケーション・OS・ハードウェアの3層。利用者がVS Codeで保存を選ぶと、VS CodeがOSに保存を依頼し、OSがストレージへの書き込みを制御する。](./figs/11/computer_layers.svg)
 
@@ -67,9 +71,15 @@
 
 ### ターミナルとシェル
 
-- **ターミナル**：コマンドを入力し，実行結果を表示するためのアプリケーション．
-- **シェル**：入力されたコマンドを解釈し，処理を実行するプログラム．
+- **ターミナル**：キーボードから文字を入力し，実行結果などの文字を画面に表示するアプリケーション．
+- **シェル**：コマンドを解釈し，組み込み機能を実行したり外部プログラムを起動したりするプログラム．シェル自身もOS上で動作する．macOSで標準的に使われるシェルは `zsh` である．
 - **プロンプト**：シェルが入力を受け付けるときに表示する目印．
+
+![ターミナルが文字の入出力を担い，シェルがコマンドを解釈して組み込み機能や外部プログラムを実行する関係](./figs/11/terminal_shell.svg)
+
+`cd` はシェルの組み込み機能であり，`ls` や `python3` は通常は外部プログラムである．
+
+**PATH**：外部コマンドの実行ファイルを名前で探すときの検索先を順序付きで保持する環境変数．**環境変数**はシェルやプログラムが参照できる設定値である．組み込み機能の実行には `PATH` による検索は不要である．
 
 Spotlightで「ターミナル」を開く．この講義ノートのコマンド例には，プロンプトを除いた入力内容を示す．1行を入力したらReturnキーを押す．
 
@@ -133,7 +143,7 @@ ls
 | コマンド | 何を確認できるか |
 | --- | --- |
 | `pwd`（print working directory） | カレントディレクトリの絶対パス．引数を指定せずに実行する |
-| `ls`（list） | ファイルやフォルダの一覧．引数なしなら現在のフォルダ，フォルダのパスを指定すればそのフォルダの中身を表示する |
+| `ls`（list） | ファイルやフォルダの一覧．引数なしなら現在のフォルダ，フォルダのパスを指定すればそのフォルダの中身を表示する．名前が `.` で始まる隠しファイルは通常表示しない．`ls -a` で隠しファイルも表示できる |
 
 ホームディレクトリで `pwd` を実行すると，`~/` という略記ではなく，各自の実際の絶対パスが表示される．次はmacOSでの出力例である．
 
@@ -161,7 +171,7 @@ ls -l
 
 ````{dropdown} コードの補足
 - `-p` を指定すると必要な親フォルダも作成する．作成先が既にフォルダとして存在する場合はそのまま使う．
-- コマンドでは `~/` を引用符で囲まずに書く．シェルが先頭の `~` をホームディレクトリのパスに置き換える．二重引用符で囲んで書く場合は `"$HOME/Fresh2/11"` も同じ場所を指す．
+- スペースを含むパスは `"My Files/sample.py"` のように引用符で囲み，一つの引数として渡す．`~/` は引用符で囲まずに書くと，シェルが先頭の `~` をホームディレクトリのパスに置き換える．二重引用符で囲む場合は `"$HOME/Fresh2/11"` と書ける．
 - `pwd` で出力の末尾が `/Fresh2/11` であることを確認し，`ls -l` でそのフォルダの中身を確認する．新規作成した空のフォルダには，この時点ではファイル名は表示されない．
 ````
 
@@ -203,9 +213,15 @@ pwd
 
 ### 扱うファイルの種類
 
-- **Pythonファイル**（`.py`）：Pythonのソースコードを保存する．Pythonで実行すると，保存されたコードを先頭から処理する．
-- **Markdownファイル**（`.md`）：説明文や作業の記録をMarkdownの記法で保存する．コードを掲載することもできるが，Markdownプレビューはコードの実行ではなく文書の表示である．
+- **Pythonファイル**（`.py`）：Pythonのソースコードを保存するテキストファイル．
+- **Markdownファイル**（`.md`）：説明や作業の記録をMarkdownの記法で保存するテキストファイル．
 - **Jupyter Notebookファイル**（`.ipynb`）：コードと説明をセルに分けて保存し，コードをセルごとに実行できる．今回はNotebookで学んだ処理を `.py` ファイルへ移し，説明を `.md` ファイルに分ける．
+
+| 比較する点 | Notebook | ターミナルからの `.py` の実行 |
+| --- | --- | --- |
+| 実行単位 | コードセルを選んで実行する | 実行するファイルを指定する |
+| 実行状態 | カーネルに変数や関数が残る | 通常は実行するたびに新しいPythonプロセスが起動する |
+| 再現性の確認 | カーネルを再起動して全セルを上から実行する | ファイルを再実行して結果を確かめる |
 
 ### エディタとターミナルの役割
 
@@ -219,8 +235,10 @@ pwd
 | 保存したコードを実行する | ターミナル | 現在位置，実行コマンド，出力 |
 
 ```{tip} 注意：編集と実行の違い
-エディタ上の文字を変更しただけでは，ディスク上のファイルは更新されない．ターミナルから実行する前に保存し，実行コマンドがそのファイルを指しているか確認する．
+自動保存が無効な場合，エディタ上の変更は保存するまでディスク上のファイルに反映されない．自動保存の有無にかかわらず，実行前に保存状態と実行するファイルを確認する．
 ```
+
+![自動保存が無効な場合，編集後に保存してから実行すると新しい内容が反映されることを示す図](./figs/11/editor_save_execute.svg)
 
 ### Vimによる基本操作
 
@@ -238,9 +256,13 @@ vim sample.py
 | `:wq` → Return | 保存して終了する |
 | `:q!` → Return | 未保存の変更を破棄して終了する |
 
+挿入モードを抜けるときは日本語入力を解除してからEscキーを押す．意図しない変更を加えた場合はノーマルモードで `:q!` を入力すると保存せずに終了できる．未保存の変更は失われる．
+
 保存後は，`ls` でファイルがあることを確認し，`cat` で内容を確認できる．**`cat`** (concatenate) は指定したファイルの内容を順に表示するコマンドである．ファイルを一つ指定すれば，そのファイルの内容を編集せずに読める．
 
 ```{note} 演習2
+新規の `sample.py` ファイルを作成する．既に同名のファイルがある場合は内容を確認し，必要なデータは別名で保存してから取り組むこと．
+
 1. `vim sample.py` でファイルを開き，`i` を押して `print("こんにちは")` と入力せよ．
 2. Escキーを押し，`:wq` で保存して終了せよ．
 3. ターミナルに戻り，`ls -l sample.py` でファイルの存在を確認せよ．次に `cat sample.py` で保存した内容を確認せよ．
@@ -279,9 +301,7 @@ VS Codeでは画面の領域ごとに役割が異なる．
 - **エディタ**：選んだファイルの内容を編集する．
 - **統合ターミナル**：シェルのコマンドを実行する．`cd` で移動するのはシェルの作業場所であり，エクスプローラーが表示するフォルダは変わらない．
 
-`code` コマンドを設定すると，ターミナルからVS Codeでフォルダを開ける．
-
-**PATH**：シェルが名前から実行ファイルを探すときに参照するディレクトリの一覧．
+`code` コマンドの設定は任意である．設定するとターミナルからVS Codeでフォルダを開ける．
 
 ````{dropdown} 操作：macOSでcodeコマンドを設定
 1. VS Codeを起動し，`⇧⌘P`（Shift＋Command＋P）で**コマンドパレット**を開く．コマンドパレットはVS Codeの操作を名前で探すための入力欄である．
@@ -309,19 +329,36 @@ VS Codeでは画面の領域ごとに役割が異なる．
 
 ### Pythonコマンドの確認とファイルの実行
 
-作業ディレクトリを確認したうえで，次のコマンドを順番に実行する．
+`11` フォルダにいることを確認してからPythonの環境を調べる．これまでの授業ではAnaconda NavigatorからJupyter Notebookを起動した．今回はターミナルで**Python 3とグラフ作成に必要なライブラリ**を確認する．
 
 ```sh
 command -v python3
 python3 --version
-python3 sample.py
+python3 -c "import sys; print(sys.executable)"
+python3 -c "import matplotlib; import matplotlib_fontja; print('OK')"
 ```
 
 ````{dropdown} コードの補足
 - **実行ファイルの場所**：`command -v python3` でシェルが見つけたPythonのパスを表示する．
-- **バージョン**：`python3 --version` でそのPythonのバージョンを表示する．以前のNotebookと異なるPythonを使うと，利用できるライブラリも異なることがある．
-- **スクリプトの実行**：`python3 sample.py` でPythonにファイル名を渡す．`sample.py` はカレントディレクトリを基準に探される．
+- **バージョン**：`python3 --version` でそのPythonのバージョンを表示する．
+- **環境の比較**：`-c` は引用符内のPythonコードを実行するオプションである．`sys.executable` で実行中のPythonのパスを確認する．macOSのターミナルとVS Codeの統合ターミナルで同じPythonが選ばれるとは限らない．
+- **ライブラリの確認**：両方を読み込めると `OK` が表示される．日本語表示用のパッケージ名は `matplotlib-fontja` で，インポート名は `matplotlib_fontja` である．
 ````
+
+Notebookで使っているPythonのパスはCodeセルで次を実行して確認できる．ターミナルの `sys.executable` の結果と見比べる．`OK` が出ないときやPythonが見つからないときは，パスやエラーの表示を控えて教員に相談する．
+
+```python
+import sys
+print(sys.executable)
+```
+
+確認できたら，ターミナルで次を実行する．`python3` に実行するファイル名を引数として渡す．
+
+```sh
+python3 sample.py
+```
+
+**出力例**
 
 ```text
 こんにちは
@@ -354,6 +391,8 @@ print("保存を確認しました")
 ### 実行場所と相対パス
 
 ````{note} 演習4
+`Fresh2` フォルダの直下に別の `sample.py` がないことを前提とする．同名のファイルがある場合は手順2を飛ばし，別のファイルを実行しないこと．
+
 1. `11` フォルダから一つ上の `Fresh2` フォルダへ移動せよ．
 2. `python3 sample.py` を実行し，今回作成した `sample.py` が現在の指定では見つからないことを確認せよ．
 3. `____` に相対パスを入れ，ファイルを移動せずに実行せよ．確認後は `11` フォルダへ戻ること．
@@ -361,6 +400,7 @@ print("保存を確認しました")
 ```sh
 cd ..
 pwd
+ls -a
 python3 sample.py
 python3 ____
 cd ./11
@@ -385,9 +425,9 @@ python3 11/sample.py
 
 | 表示・状況 | 確認すること |
 | --- | --- |
-| `command not found` | コマンド名を確認する．`python3` が見つからない場合は `python --version` を試し，Python 3なら以降のコマンドでも `python` を使う |
+| `command not found` | コマンド名を確認する．`python3` が見つからなければ，学内の端末では教員に使用するPython環境を確認する |
 | `can't open file` | `pwd` と `ls` で場所とファイル名を確認する．拡張子 `.py` も確認する |
-| `ModuleNotFoundError` | `command -v python3` で実行に使っているPythonを確認する．Notebookで `import sys` と `print(sys.executable)` を実行し，そちらのPythonの場所も確認する |
+| `ModuleNotFoundError` | Python環境の確認手順に戻り，実行中のPythonのパスと見つからないモジュールを確認する |
 | `SyntaxError`・`IndentationError` | エラーに示されたファイル・行番号を手掛かりに引用符やインデントを確認する．修正後は保存して再実行する |
 
 **エラーメッセージの例**
@@ -407,7 +447,9 @@ SyntaxError: unterminated string literal (detected at line 1)
 表示されるパスや文言は実行環境によって異なる．
 
 ```{note} 演習5
-例のエラーからファイル名，行番号，エラーの種類を読み取れ．原因を取り除いた1行を書き，どの部分を修正したか説明せよ．
+例のエラーからファイル名・行番号・エラーの種類を読み取れ．原因を取り除いた1行を書き，どの部分を修正したか説明せよ．
+
+**任意**：`sample.py` の文字列を閉じる引用符を外し，保存してから実行せよ．エラーを確認した後は演習3で保存した正常な内容に戻し，保存・再実行して表示を確認せよ．
 ```
 
 ````{hidden-answer} 演習5の解答例
@@ -493,10 +535,14 @@ diff -u plot_before.py plot_example.py
 
 `diff` は第1引数と第2引数のファイルを比較する．`-u` を付けると，変更した行を前後の行とともに表示する．`---` と `+++` のファイル名の行に続いて，第1引数側の変更行に `-`，第2引数側の変更行に `+` が付く．比較するだけなので，ファイルの内容は変わらない．
 
+**出力の一部**
+
 ```diff
 -ax.set_title("入力とその2乗")
 +ax.set_title("2乗の計算結果")
 ```
+
+**ソースコードの差分と再実行後の出力は別々に確認する**．差分から変更した行が分かり，再実行後の画像から変更が結果に反映されたか分かる．
 
 ```{note} 演習7
 1. **差分の確認**：タイトルを指定する行だけが変更されたことを確かめよ．
@@ -553,7 +599,7 @@ Markdownの記号には半角文字を使う．見出しの `#` やリストの 
 | リンク | `[スクリプト](./plot_example.py)` | 角括弧内に表示する文字，丸括弧内に参照先を書く |
 | 画像 | `![2乗のグラフ](./square.png)` | リンクの先頭に `!` を付け，角括弧内に画像の内容を示す代替テキストを書く |
 
-コマンドを**実行する行として独立させる**場合はコードブロックにする．開始行と終了行にバッククォートを3個並べる．開始行に `sh` や `python` を添えると，プレビューで言語に応じた表示ができる．
+複数行のコマンドやコードは**コードブロック**にまとめる．開始行と終了行にバッククォートを3個並べる．開始行に `sh` や `python` を添えると，プレビューで言語に応じた表示ができる．通常のVS CodeのMarkdownプレビューではコードは表示されるだけで，Notebookのコードセルのようには実行されない．
 
 ````md
 ```sh
@@ -562,17 +608,34 @@ python3 plot_example.py
 ```
 ````
 
-リンクや画像の相対パスは，**Markdownファイルが置かれているフォルダ**を基準に記す．例えば `README.md` と `square.png` が同じフォルダにある場合は `./square.png` と書く．これは，ターミナルのコマンドで相対パスを使う場合の基準とは異なる．
+**相対パスの基準は，どこでそのパスを使うかによって変わる**．
+
+| 場面 | 基準となる場所 | 例 |
+| --- | --- | --- |
+| シェルのコマンド引数 | シェルのカレントディレクトリ | `Fresh2` フォルダから `python3 11/main.py` を実行する |
+| Pythonの `open` や `savefig` | Pythonプロセスのカレントディレクトリ | `Fresh2` フォルダから起動すると `fig.savefig("graph.png")` は `Fresh2` フォルダに保存する |
+| VS CodeのMarkdownプレビューの画像リンク | 通常はMarkdownファイルのあるフォルダ | `11` フォルダ内の `README.md` の `./graph.png` は同じフォルダの画像を指す |
+| Pythonでスクリプトの場所を基準にする方法 | `Path(__file__).resolve().parent` で得るスクリプトのフォルダ | `11/main.py` の実行なら `11` フォルダが基準になる．シンボリックリンクの場合はリンク先の位置を使う |
+
+![Fresh2と11のどちらから実行するかでgraph.pngの保存先が変わり，READMEの画像リンクはREADMEの場所を基準とする図](./figs/11/relative_path_bases.svg)
+
+**シンボリックリンク**：別のファイルやフォルダを指すファイル．スクリプトの場所を基準にする方法は発展的課題1で扱う．
 
 ### READMEによる実行手順の記録
 
-**README**：同じフォルダにあるファイルの目的，実行手順，確認方法などを記す文書．次の例を `README.md` ファイルへ保存する．VS CodeでMarkdownのプレビューを開き，見出し，リスト，コードブロック，画像がどのように表示されるかを原文と見比べる．
+**README**：プロジェクトやプログラムの概要，利用方法，必要な実行環境などを説明する文書．次の例を `README.md` ファイルへ保存する．VS CodeでMarkdownのプレビューを開き，見出し・リスト・コードブロック・画像を原文と見比べる．
 
 ````md
 # 2乗のグラフ
 
 - 編集対象：`plot_example.py`
 - 出力：`square.png`
+
+## 実行環境
+
+- Python 3
+- matplotlib
+- matplotlib-fontja
 
 ## 実行方法
 
@@ -606,7 +669,7 @@ python3 plot_example.py
 ````
 
 ```{note} 演習8
-演習7で編集した `plot_example.py` について，今度は横軸のラベルだけを「入力値」に変更するための手順をREADMEに書け．対象ファイル，変更する内容，維持する条件，確認の手順を記した後，その手順どおりに編集・実行せよ．
+演習7で編集した `plot_example.py` の横軸ラベルだけを「入力値」に変更する手順をREADMEに書け．対象ファイル・変更する内容・維持する条件・確認の手順を記すこと．時間に余裕があれば，その手順どおりに編集・実行せよ．
 ```
 
 ````{hidden-answer} 演習8の解答例
@@ -623,9 +686,9 @@ python3 plot_example.py
 ## 課題
 
 ````{warning} 課題1：数値積分の結果の可視化
-区分求積法で $\displaystyle\int_0^1 (4x^3-x)\,dx$ を近似し，分割数に対する絶対誤差を可視化せよ．正確な値は $1/2$ とする．
+左端点を用いる区分求積法で $\displaystyle\int_0^1 (4x^3-x)\,dx$ を近似し，分割数に対する絶対誤差を可視化せよ．正確な値は $1/2$ とする．
 
-1. **計算**：`main.py` を作成し，[第7回「区分求積法」](./7_numerical2.md)の `riemann_sum` を使って分割数 `1000`，`3000`，`10000`，`30000` の絶対誤差を求めよ．
+1. **計算**：`main.py` を作成し，[第7回「区分求積法」](./7_numerical2.md)の `riemann_sum` を使って分割数 `1000`，`3000`，`10000`，`30000` の絶対誤差を求めよ．分割数と絶対誤差の組をターミナルにも1行ずつ出力せよ．
 2. **描画と保存**：横軸を分割数，縦軸を絶対誤差とする折れ線グラフを作成せよ．軸ラベルとタイトルを付け，`graph.png` に保存せよ．
 3. **実行と確認**：ターミナルで `python3 main.py` を実行し，画像を開いて結果を確認せよ．
 
@@ -643,7 +706,7 @@ n_values = [1000, 3000, 10000, 30000]
 exact = 1 / 2
 errors = []
 
-【各分割数で絶対誤差を求めて errors に追加する処理を記入】
+【各分割数で絶対誤差を求めて errors に追加し，分割数と絶対誤差を出力する処理を記入】
 ```
 
 **グラフの描画と保存**
@@ -658,6 +721,15 @@ fig.savefig("graph.png")
 ```
 
 **出力例**
+
+ターミナルには分割数と絶対誤差が1行ずつ表示される．
+
+```text
+1000 0.0014990000000001391
+3000 0.0004998888888892994
+10000 0.00014998999999960017
+30000 4.999888888990167e-05
+```
 
 ![分割数と区分求積法の絶対誤差の関係を表す折れ線グラフ](./figs/11/integration_error.png)
 ````
@@ -686,10 +758,12 @@ errors = []
 
 for n in n_values:
     approximation = riemann_sum(f, 0, 1, n)
-    errors.append(abs(approximation - exact))
+    error = abs(approximation - exact)
+    errors.append(error)
+    print(n, error)
 ```
 
-`errors`には `n_values` と同じ順番で絶対誤差が入る．同じ位置にある分割数と絶対誤差が，次のグラフの1点に対応する．
+`riemann_sum` は各小区間の左端点を使って積分を近似する．`errors` には `n_values` と同じ順番で絶対誤差が入る．同じ位置にある分割数と絶対誤差がグラフの1点に対応し，その組を `print(n, error)` で表示する．
 
 **グラフの描画と保存**
 
@@ -710,19 +784,23 @@ fig.savefig("graph.png")
 ````{warning} 課題2：実行手順と結果の記録
 課題1を別の人が再現できるようにする．`main.py` と同じ `11` フォルダに `README.md` ファイルを作成せよ．
 
-1. 作業フォルダへ移動するコマンドと，`main.py` を実行するコマンドをコードブロックに記せ．ユーザー名を固定せず，各自のホームディレクトリから実行できる手順にすること．
-2. `graph.png` を相対パスで埋め込み，図から読み取った誤差の変化を1〜2文で記せ．分割数と絶対誤差の具体的な値を含めること．
+1. 実行環境としてPython 3・matplotlib・matplotlib-fontjaを記せ．作業フォルダへ移動するコマンドと `main.py` を実行するコマンドをコードブロックに記せ．ユーザー名は固定しないこと．
+2. `graph.png` を相対パスで埋め込み，グラフから読み取った誤差の傾向を1〜2文で記せ．具体的な絶対誤差はターミナルの出力から読み取り，対応する分割数とともに記すこと．
 3. 新しいターミナルでREADMEのコマンドを順に実行し，VS Codeのプレビューで画像が表示されることを確認せよ．
 ````
 
-```{tip} 案内：発展的課題の掲載場所
-[発展的課題2問](#advanced-assignments-11)は，この講義ノートの「まとめ」の後に掲載している．取り組みと提出は任意で，提出した場合は追加点の対象となる．
-```
+「まとめ」の後に[発展的課題2問](#advanced-assignments-11)を掲載している．
 
 (assignment-11-2-answer)=
 `````{hidden-answer} 課題2の解答例
 ````md
 # 数値積分の誤差
+
+## 実行環境
+
+- Python 3
+- matplotlib
+- matplotlib-fontja
 
 ## 実行手順
 
@@ -735,7 +813,7 @@ python3 main.py
 
 ![分割数と区分求積法の絶対誤差の関係](./graph.png)
 
-分割数を1000から10000に増やすと，絶対誤差は約0.0015から約0.00015へ減少した．
+グラフでは分割数が大きくなるほど絶対誤差が小さくなった．ターミナルの出力では，分割数1000の絶対誤差は約0.001499，分割数10000では約0.00014999だった．
 ````
 `````
 
@@ -747,13 +825,13 @@ WebClassの「第11回課題」から次の3ファイルを提出する．
 | --- | --- |
 | `main.py` | 課題1：絶対誤差を計算してグラフを保存するPythonファイル |
 | `graph.png` | 課題1：`main.py` を実行して作成したグラフ |
-| `README.md` | 課題2：実行手順，グラフ，読み取った内容 |
+| `README.md` | 課題2：実行環境，実行手順，グラフ，読み取った内容 |
 
 提出前に，次の3点を確認する．
 
-- `11` フォルダで `python3 main.py` を実行できる．
+- `11` フォルダで `python3 main.py` を実行すると，分割数と絶対誤差が4行表示される．
 - `graph.png` を開くと4点が表示され，軸ラベルとタイトルが読める．
-- VS Codeで `README.md` をプレビューすると画像が表示される．
+- `README.md` に実行環境としてPython 3・matplotlib・matplotlib-fontjaが記載され，VS Codeのプレビューで画像が表示される．
 
 ### 提出期限
 
@@ -791,14 +869,14 @@ print("スクリプトの場所:", Path(__file__).resolve().parent)
 ````{dropdown} コードの補足
 - `Path.cwd()` はカレントディレクトリを返す．ターミナルで `pwd` を実行したときに確認する場所である．
 - `__file__` は実行したスクリプトのパスを示す．この例はNotebookのセルではなく `.py` ファイルとして実行する．
-- `resolve()` でパスを絶対パスにし，`parent` でそのファイルを含むフォルダを得る．`11` フォルダと一つ上の `Fresh2` フォルダから同じスクリプトを実行し，二つの表示のうちどちらが変わるかを確かめる．
+- `resolve()` でシンボリックリンクを解決して絶対パスを得る．`parent` はそのファイルを含むフォルダを表す．`11` フォルダと一つ上の `Fresh2` フォルダから同じスクリプトを実行し，二つの表示のうちどちらが変わるかを確かめる．
 ````
 
 ````{note} 発展的課題1：実行する場所に依存しない保存
 課題1の `main.py` を複製し，`main_portable.py` を作成せよ．**どのフォルダから実行しても，スクリプトと同じフォルダ**に `graph_portable.png` を保存するようにせよ．手作業でカレントディレクトリを変えてから保存するのではなく，プログラム内で保存先のパスを組み立てること．
 
 1. `pathlib` モジュールの `Path` を使用せよ．`Path(__file__).resolve()` は実行中のファイルの絶対パスを表し，その `parent` はファイルを置いたフォルダを表す．
-2. `11` フォルダとその一つ上の `Fresh2` フォルダから，それぞれ実行せよ．どちらでも同じ場所に画像が保存されることを確かめよ．
+2. `11` フォルダとその一つ上の `Fresh2` フォルダからそれぞれ実行し，どちらでも `11` フォルダに画像が保存されることを確かめよ．1回目の画像が残っているだけでは2回目の保存を確認できない．`graph_portable_first.png` が存在しないことを確認したうえで1回目の画像をその名前に変更し，2回目に `graph_portable.png` が新たに作られたか確認すること．課題1の `graph.png` は変更しないこと．
 3. 二つの実行コマンドと保存先を `README.md` に記録し，課題1の `graph.png` の保存先がどのように決まるかと比較せよ．
 ````
 
@@ -810,316 +888,174 @@ output_path = Path(__file__).resolve().parent / "graph_portable.png"
 fig.savefig(output_path)
 ```
 
-`Path` に対する `/` は，フォルダのパスとファイル名をつなぐ．次のどちらの場合も，保存先は `11` フォルダである．
+`Path` に対する `/` はフォルダのパスとファイル名をつなぐ．まず `11` フォルダで実行し，画像を確認する．
 
 ```sh
 cd ~/Fresh2/11
 python3 main_portable.py
+ls -la
+```
+
+一覧に `graph_portable_first.png` がなければ，`mv`（move）で画像の名前を変更する．同じフォルダ内で `mv 元の名前 新しい名前` を実行すると名前が変わる．同名のファイルが既にある場合は，未使用の名前を選ぶ．
+
+```sh
+mv graph_portable.png graph_portable_first.png
 cd ..
 python3 11/main_portable.py
 ls -l 11/graph_portable.png
 ```
 
-課題1では相対パス `graph.png` がカレントディレクトリを基準に解釈される．この解答ではスクリプトの場所を基準にした絶対パスを渡すため，実行する場所が変わっても保存先は変わらない．
+最後の `ls` で画像が見つかれば，2回目も `11` フォルダに保存されたと分かる．課題1の `graph.png` の相対パスはカレントディレクトリが基準だが，この解答ではスクリプトの場所を基準にした絶対パスを渡している．
 ````
 
 ### コマンドライン引数の受け取り：`argparse`
 
-ターミナルから渡す値で動作を変えたいときは，Pythonの標準ライブラリ `argparse` を使える．次の確認用プログラムは，受け取った整数を表示する．`show_sizes.py` として保存する．
+これまでのプログラムでは分割数などの設定値をPythonファイルに直接記述してきた．コマンドライン引数を利用すると，ファイルを編集せずに実行時の設定を変更できる．
+
+**`argparse`**：コマンドライン引数を読み取るPythonの[標準ライブラリのモジュール](https://docs.python.org/ja/3/library/argparse.html)．次の例を `show_sizes.py` に保存する．
 
 ```python
 import argparse
 
-parser = argparse.ArgumentParser(description="受け取った整数を表示する")
+parser = argparse.ArgumentParser(description="分割数を受け取る")
 parser.add_argument("--sizes", nargs="+", type=int, required=True)
 args = parser.parse_args()
-
-if len(args.sizes) < 2:
-    parser.error("整数を2個以上指定してください")
 
 print(args.sizes)
 ```
 
-````{dropdown} コードの補足
-`add_argument` は受け付けるオプションを定義する．
+```{dropdown} コードの補足
+- `ArgumentParser`：コマンドライン引数の設定を管理する．
+- `add_argument`：受け付ける引数を定義する．この例の `--sizes` は分割数を指定するオプション名である．
+- `nargs="+"`：値を1個以上受け取る．
+- `type=int`：受け取った値を整数に変換する．
+- `required=True`：`--sizes` の指定を必須にする．
+- `parse_args()`：引数を読み取り，設定された条件に合っているか確認する．`args.sizes` で受け取った整数のリストを参照できる．
+```
 
-| 指定 | `--sizes` に求める条件 |
-| --- | --- |
-| `nargs="+"` | 値を1個以上渡す． |
-| `type=int` | それぞれの値が整数に変換できる． |
-| `required=True` | `--sizes` を省略しない． |
+```sh
+python3 show_sizes.py --sizes 20 40 80
+```
 
-`parse_args()` の戻り値の `args.sizes` に整数のリストが入る．「2個以上」や「昇順」などの追加条件は自分で確かめる．条件に合わないときは `parser.error(...)` で理由を表示して処理を終える．これらの確認を保存前に済ませると，無効な入力でファイルが作られることを防げる．
-````
+**出力例**
+
+```text
+[20, 40, 80]
+```
+
+引数の指定方法は次のコマンドでも確認できる．
 
 ```sh
 python3 show_sizes.py --help
-python3 show_sizes.py --sizes 4 8
-python3 show_sizes.py --sizes 4
 ```
 
-- **ヘルプ**：1行目は使い方を表示する．
-- **正しい入力**：2行目は整数のリスト `[4, 8]` を表示する．
-- **誤った入力**：3行目は値が1個なので，個数に関するエラーを表示する．
+分割数の範囲や順序など，問題に固有の条件はif文などで確認する．条件を満たさない場合は `parser.error("理由")` を使うと，理由を表示してプログラムを終了できる．
 
-ファイルのパスを受け取る場合は，`type=Path` で引数の文字列から `Path` を作れる．
+````{note} 発展的課題2：実行時に分割数を指定する数値積分プログラム
+課題1の `main.py` を複製し，`main_cli.py` を作成せよ．課題1の被積分関数と区分求積法をそのまま使用する．分割数はファイルに直接記述するのではなく，コマンドライン引数 `--sizes` で指定できるようにせよ．
 
-### Pythonからコマンドを実行する方法：`subprocess.run`
+1. `argparse` を用いて分割数のリストを受け取る．分割数は2以上100000以下の整数を2個以上指定し，重複のない昇順とする．条件を満たさない場合には理由を表示して終了する．入力の確認は計算や画像保存より前に行うこと．
+2. 指定した分割数それぞれについて絶対誤差を計算し，ターミナルに分割数と絶対誤差を表示する．課題1と同様に折れ線グラフを作成し，`graph_cli.png` に保存する．
+3. 次の二つのコマンドを `11` フォルダから実行する．ファイルを編集せずに，指定した分割数に対応するグラフを作成できることを確かめる．各実行の直後にターミナルの出力と画像を確認すること．2回目の実行では画像が上書きされる．
 
-**`subprocess.run`**：Pythonの標準ライブラリ `subprocess` にある関数．Pythonから別のプログラムを起動し，そのプログラムが終了するまで待って結果を返す．ターミナルにコマンドを入力する代わりに，テスト用のPythonファイルから同じコマンドを実行できる．
+   ```sh
+   python3 main_cli.py --sizes 20 40 80 160
+   python3 main_cli.py --sizes 100 300 1000
+   ```
 
-次を `show_sizes.py` と同じフォルダに `check_sizes.py` として保存し，`python3 check_sizes.py` を実行する．
+4. 次の誤った入力を試し，理由が表示されることを確認する．この実行では画像を新たに作成したり上書きしたりしないこと．以前の正常な実行で作成した画像が残っていても誤りではない．
 
-```python
-from pathlib import Path
-import subprocess
-import sys
-from tempfile import TemporaryDirectory
+   ```sh
+   python3 main_cli.py --sizes 20
+   ```
 
-script = Path(__file__).resolve().with_name("show_sizes.py")
-command = [sys.executable, str(script), "--sizes", "4", "8"]
+5. `README.md` に発展的課題2の実行コマンドと確認結果を追記する．正常な二つの実行について指定した分割数とグラフの点の数を記録し，誤った入力の場合に表示された理由も記す．
 
-with TemporaryDirectory() as folder:
-    result = subprocess.run(command, cwd=folder, capture_output=True, text=True, timeout=30)
-    print(result.returncode)
-    print(result.stdout.strip())
-    assert result.returncode == 0, result.stderr
-    assert result.stdout.strip() == "[4, 8]"
-```
-
-````{dropdown} コードの補足
-- **実行するコマンド**：第1引数に実行ファイルと引数を並べたリストを渡す．`sys.executable` はテストを実行しているPythonのパス，`with_name(...)` はパスの末尾のファイル名を置き換えるメソッドである．
-- **一時フォルダ**：`TemporaryDirectory()` でテスト専用のフォルダを作る．`with` ブロックを抜けると片付けられる．
-- **実行場所**：`cwd=folder` で起動した側のカレントディレクトリを指定する．テスト本体の作業場所は変わらない．
-- **出力と待ち時間**：`capture_output=True` で出力を回収する．`text=True` で文字列として受け取り，`timeout=30` で待ち時間の上限を30秒にする．
-- **結果の確認**：`assert 条件` は条件が偽なら `AssertionError` を発生させる．正常終了の確認では，失敗時に表示するメッセージとして `result.stderr` を指定している．
-
-| 結果の属性 | 内容 |
-| --- | --- |
-| `returncode` | プログラムの終了コード．0は正常終了を表す |
-| `stdout` | 通常の出力 |
-| `stderr` | エラー出力 |
+ヒント：課題1の `n_values` の定義を，`args.sizes` から値を受け取る処理に置き換えればよい．保存先は `graph_cli.png` とし，通常課題で作成したファイルは上書きしないこと．
 ````
 
-```text
-0
-[4, 8]
-```
+`````{hidden-answer} 発展的課題2の解答例
+課題1のコードに引数の受け取りと入力の確認を追加する．次は完成した `main_cli.py` の例である．
 
-最後の引数 `"8"` を取り除くと，起動したプログラムは0以外の終了コードを返し，理由は `result.stderr` に入る．異常系を試すときは，二つの `assert` 文を `assert result.returncode != 0` と `assert "2個以上" in result.stderr` に置き換える．
-
-発展的課題2では，出力先の操作に次の `Path` のメソッドを使える．
-
-- **作成**：`mkdir(parents=True, exist_ok=True)` で必要な親フォルダと出力先を作る．出力先が既にフォルダならそのまま使う．
-- **存在の確認**：`is_file()` はファイルかどうかを，`exists()` はファイルやフォルダが存在するかを調べる．
-- **内容の比較**：`read_text(encoding="utf-8")` でCSVを文字列として読み込み，比較する．
-
-````{note} 発展的課題2：数値積分を比較するCLIツールの作成と自動テスト
-課題1と同じ定積分を区分求積法と台形公式で近似し，分割数に対する絶対誤差の減り方を比較するCLIツール `integration_cli.py` を作成せよ．**計算，描画，ファイル保存，入力の検証を関数に分け**，実際にコマンドを起動するテストも作成すること．
-
-**コマンドの仕様**
-
-```sh
-python3 integration_cli.py --sizes 20 40 80 160 --out-dir ./results
-```
-
-- **分割数**（`--sizes`）：2以上100000以下の整数を2個以上，重複なしの昇順で受け取る．
-- **出力先**（`--out-dir`）：出力先のフォルダを受け取る．相対パスの基準はカレントディレクトリとする．
-- **入力エラー**：理由を表示して**0以外の終了コード**で終了し，出力先やファイルを作成しない．
-- **CSV**（`errors.csv`）：分割数ごとに，分割数・両手法の絶対誤差・両手法の推定収束次数を同じ行に出力する．
-- **グラフ**（`errors.png`）：両手法を両対数目盛の1枚のグラフに描き，凡例を付ける．
-
-**推定収束次数**
-
-誤差が $E(n)\approx Cn^{-p}$ に従うとすると，隣り合う二つの分割数 $n_1<n_2$ から次数 $p$ を次の式で推定できる．
-
-$$
-p\approx\frac{\log(E(n_1)/E(n_2))}{\log(n_2/n_1)}.
-$$
-
-`math.log` で自然対数を計算できる．分割数を2倍にしたとき誤差が約半分なら推定次数は約1，約4分の1なら約2である．CSVの最初のデータ行は比較する前の値がないため，次数の欄を空欄にせよ．READMEには両手法の推定次数を，分割数と具体的な数値を挙げて比較すること．
-
-**自動テスト**
-
-上の `check_sizes.py` を参考に，`subprocess.run` で `integration_cli.py` を起動する `test_integration_cli.py` を作成せよ．`returncode` と出力ファイルの有無を `assert` で確認する．一時フォルダを使い，次の3点を確かめよ．
-
-1. 正常なコマンドで終了コードが0になり，2ファイルが生成される．CSVには指定した分割数が順に記録される．
-2. 分割数が1個だけの場合，値が重複する場合，整数でない場合は失敗する．出力用フォルダが作られないことも確認する．
-3. 別々のカレントディレクトリから**同じスクリプト**を実行する．同じ相対パス `./results` を出力先として指定しても，それぞれのカレントディレクトリの下に出力され，同じ分割数ならCSVの内容が一致する．
-
-確認に使ったコマンドと結果を `README.md` に記録せよ．この問題は発展的課題1を提出していなくても取り組める．
-````
-
-````{hidden-answer} 発展的課題2の解答例
-**`integration_cli.py` の引数と計算**
+**分割数の受け取りと確認**
 
 ```python
 import argparse
-import csv
-import math
-from pathlib import Path
 
+parser = argparse.ArgumentParser(description="数値積分の絶対誤差を可視化する")
+parser.add_argument("--sizes", nargs="+", type=int, required=True)
+args = parser.parse_args()
+n_values = args.sizes
 
-def parse_args():
-    parser = argparse.ArgumentParser(description="二つの数値積分法の誤差を比較する")
-    parser.add_argument("--sizes", nargs="+", type=int, required=True)
-    parser.add_argument("--out-dir", type=Path, required=True)
-    args = parser.parse_args()
-    sizes = args.sizes
+if len(n_values) < 2:
+    parser.error("分割数を2個以上指定してください")
 
-    if len(sizes) < 2:
-        parser.error("--sizes には分割数を2個以上指定してください")
-    for i in range(len(sizes)):
-        if not 2 <= sizes[i] <= 100000:
-            parser.error("分割数は2以上100000以下にしてください")
-        if i > 0 and sizes[i - 1] >= sizes[i]:
-            parser.error("分割数は重複なしの昇順にしてください")
-    return args
+for i in range(len(n_values)):
+    if not 2 <= n_values[i] <= 100000:
+        parser.error("分割数は2以上100000以下にしてください")
+    if i > 0 and n_values[i - 1] >= n_values[i]:
+        parser.error("分割数は重複のない昇順にしてください")
+```
+
+```{dropdown} コードの補足
+- `args.sizes` から分割数のリストを受け取り，個数と各要素の範囲を順に確認する．
+- 2個目以降は直前の値と比較する．現在の値が直前の値以下なら，重複しているか昇順になっていない．
+- 条件を満たさなければ `parser.error()` で終了するため，絶対誤差の計算や画像の保存には進まない．
+```
+
+**絶対誤差の計算**
+
+```python
+def riemann_sum(f, a, b, n):
+    width = (b - a) / n
+    area = 0
+
+    for i in range(n):
+        x = a + i * width
+        area = area + f(x) * width
+
+    return area
 
 
 def f(x):
     return 4 * x ** 3 - x
 
 
-def riemann_sum(f, a, b, n):
-    width = (b - a) / n
-    area = 0
-    for i in range(n):
-        area = area + f(a + i * width) * width
-    return area
+exact = 1 / 2
+errors = []
 
-
-def trapezoidal(f, a, b, n):
-    width = (b - a) / n
-    total = (f(a) + f(b)) / 2
-    for i in range(1, n):
-        total = total + f(a + i * width)
-    return width * total
-
-
-def estimate_order(previous_n, n, previous_error, error):
-    return math.log(previous_error / error) / math.log(n / previous_n)
-
-
-def calculate_rows(sizes):
-    rows = []
-    for n in sizes:
-        left = abs(riemann_sum(f, 0, 1, n) - 0.5)
-        trap = abs(trapezoidal(f, 0, 1, n) - 0.5)
-        left_order, trap_order = "", ""
-        if len(rows) > 0:
-            previous = rows[-1]
-            left_order = estimate_order(previous[0], n, previous[1], left)
-            trap_order = estimate_order(previous[0], n, previous[2], trap)
-        rows.append([n, left, trap, left_order, trap_order])
-    return rows
+for n in n_values:
+    approximation = riemann_sum(f, 0, 1, n)
+    error = abs(approximation - exact)
+    errors.append(error)
+    print(n, error)
 ```
 
-個数・範囲・順序の確認は `parse_args` にまとめる．`calculate_rows` では `rows[-1]` で直前の分割数の結果を取り出す．前の結果がないときは次数を空欄にする．
-
-**`integration_cli.py` の描画・保存・実行部分**
+**グラフの描画と保存**
 
 ```python
-def save_csv(rows, path):
-    with path.open("w", encoding="utf-8", newline="") as file:
-        writer = csv.writer(file)
-        writer.writerow(["n", "riemann_error", "trapezoidal_error", "riemann_order", "trapezoidal_order"])
-        writer.writerows(rows)
+import matplotlib.pyplot as plt
+import matplotlib_fontja
 
-
-def save_plot(rows, path):
-    import matplotlib.pyplot as plt
-    import matplotlib_fontja
-
-    sizes, left, trap = [], [], []
-    for row in rows:
-        sizes.append(row[0])
-        left.append(row[1])
-        trap.append(row[2])
-    fig, ax = plt.subplots()
-    ax.plot(sizes, left, marker="o", label="区分求積法")
-    ax.plot(sizes, trap, marker="s", label="台形公式")
-    ax.set_xlabel("分割数")
-    ax.set_ylabel("絶対誤差")
-    ax.set_title("数値積分法の比較")
-    ax.set_xscale("log")
-    ax.set_yscale("log")
-    ax.grid()
-    ax.legend()
-    fig.savefig(path)
-
-
-def main():
-    args = parse_args()
-    rows = calculate_rows(args.sizes)
-    args.out_dir.mkdir(parents=True, exist_ok=True)
-    save_csv(rows, args.out_dir / "errors.csv")
-    save_plot(rows, args.out_dir / "errors.png")
-
-
-main()
+fig, ax = plt.subplots()
+ax.plot(n_values, errors, marker="o")
+ax.set_xlabel("分割数")
+ax.set_ylabel("絶対誤差")
+ax.set_title("区分求積法の絶対誤差")
+ax.grid()
+fig.savefig("graph_cli.png")
 ```
 
-`parse_args()` に失敗すると `mkdir` へ進まない．出力先にはコマンドで受け取ったパスを使うため，相対パスの場合はカレントディレクトリが基準になる．
+1回目の正常な実行では4点，2回目は3点が描かれる．例えば分割数20の絶対誤差は約0.0725，分割数1000では約0.001499である．分割数を1個だけ指定した場合は，分割数を2個以上指定するよう求めるエラーが表示される．
 
-**`test_integration_cli.py`**
-
-```python
-import csv
-import subprocess
-import sys
-from pathlib import Path
-from tempfile import TemporaryDirectory
-
-
-script = Path(__file__).resolve().with_name("integration_cli.py")
-
-
-def run_cli(folder, sizes, out_dir):
-    command = [sys.executable, str(script), "--sizes"] + sizes + ["--out-dir", out_dir]
-    return subprocess.run(
-        command,
-        cwd=folder, capture_output=True, text=True, timeout=30,
-    )
-
-
-with TemporaryDirectory() as tmp:
-    root = Path(tmp)
-    for name in ("first", "second"):
-        folder = root / name
-        folder.mkdir()
-        result = run_cli(folder, ["20", "40", "80", "160"], "./results")
-        assert result.returncode == 0, result.stderr
-        report = folder / "results" / "errors.csv"
-        with report.open(encoding="utf-8", newline="") as file:
-            rows = list(csv.reader(file))
-        sizes = []
-        for i in range(1, len(rows)):
-            sizes.append(int(rows[i][0]))
-        assert sizes == [20, 40, 80, 160]
-        assert rows[1][3] == rows[1][4] == ""
-        assert (folder / "results" / "errors.png").is_file()
-
-    for sizes in (["20"], ["20", "20"], ["20", "x"]):
-        result = run_cli(root, sizes, "./invalid")
-        assert result.returncode != 0 and result.stderr
-        assert not (root / "invalid").exists()
-
-    first = root / "first" / "results" / "errors.csv"
-    second = root / "second" / "results" / "errors.csv"
-    assert first.read_text(encoding="utf-8") == second.read_text(encoding="utf-8")
-
-print("すべてのテストに合格しました．")
-```
-
-`csv.reader` で各行を読み，見出し行を除いた先頭列を整数へ変換して指定値と照合する．分割数を80から160へ増やした場合，推定次数は区分求積法で約0.994，台形公式で約2.000となる．
-````
+提出する `graph_cli.png` は最後に正常に実行した結果でよい．
+`````
 
 ### 発展的課題の提出方法
 
-発展的課題を提出する場合は，同じ「第11回課題」に次のファイルを追加し，READMEに取り組んだ問題番号と確認結果を記す．
+発展的課題を提出する場合は，同じ「第11回課題」に次のファイルを追加せよ．`README.md` に取り組んだ課題番号・実行コマンド・確認結果を追記すること．
 
 | 取り組んだ問題 | 追加で提出するファイル |
 | --- | --- |
 | 発展的課題1 | `main_portable.py`，`graph_portable.png` |
-| 発展的課題2 | `integration_cli.py`，`test_integration_cli.py`，`errors.csv`，`errors.png` |
+| 発展的課題2 | `main_cli.py`，`graph_cli.png` |
