@@ -21,7 +21,7 @@
 3. **編集と実行**：Pythonファイルをエディタで作成・保存し，ターミナルから実行する．
 4. **結果と変更点の記録**：出力と編集前後の差分を確認し，実行手順や確認結果をMarkdownにまとめる．
 
-- **授業内**：本文と演習1〜6に取り組む．`code` コマンドの設定，演習5のエラーの再現，演習6の編集・実行は時間に余裕があれば行う．
+- **授業内**：本文と演習1〜6に取り組む．`code` コマンドの設定と演習6の編集・実行は時間に余裕があれば行う．
 - **授業後**：授業内で説明する課題1・2を提出期限までに完成させる．発展的課題は任意とする．
 
 | 既習事項 | 今回の使い方 |
@@ -439,52 +439,45 @@ python3 11/sample.py
 | `SyntaxError`・`IndentationError` | エラーに示されたファイル・行番号を手掛かりに引用符やインデントを確認する．修正後は保存して再実行する |
 
 ````{note} 演習5
-次の `sample.py` には文法上の誤りがある．
+1. VS Codeで `~/Fresh2/11` フォルダに `sample2.py` を新規作成せよ．次のコードには意図的に文法上の誤りがある．修正せずにそのまま記入し，保存せよ．これまで使った `sample.py` は変更しないこと．
 
-**`sample.py` の内容**
-
-```python
-print("こんにちは)
-```
-
-**エラーメッセージの例**
-
-`python3 sample.py` を実行すると，次のようなエラーが表示される．表示されるパスや文言は実行環境によって異なる．
-
-```text
-  File ".../sample.py", line 1
-    print("こんにちは)
-          ^
-SyntaxError: unterminated string literal (detected at line 1)
-```
-
-1. `File` の行からファイル名と行番号を読み取れ．次に最後の行からエラーの種類を読み取れ．
-2. メッセージと `sample.py` の内容を見比べ，どこに誤りがあるか説明せよ．修正後の1行を書け．
-
-**任意：エラーの再現と修正**
-
-1. 次のコマンドで演習用のフォルダを作り，そこへ移動せよ．
-
-   ```sh
-   mkdir -p ~/Fresh2/11/exercise5
-   cd ~/Fresh2/11/exercise5
+   ```python
+   print("こんにちは)
    ```
 
-2. VS Codeで `exercise5` フォルダに `sample.py` を作成し，上の誤りを含むコードを記入して保存せよ．
-3. ターミナルで次を実行し，エラーが表示されることを確認せよ．
+2. ターミナルで `11` フォルダに移動し，作成したファイルを実行せよ．
 
    ```sh
-   python3 sample.py
+   cd ~/Fresh2/11
+   python3 sample2.py
    ```
 
-4. 必須の設問2で書いた1行に置き換えて保存し，同じコマンドで再実行せよ．「こんにちは」が表示されることを確認せよ．
+   **エラーメッセージの例**
+
+   ```text
+     File ".../sample2.py", line 1
+       print("こんにちは)
+             ^
+   SyntaxError: unterminated string literal (detected at line 1)
+   ```
+
+   表示されるパスや文言は実行環境によって異なる．
+
+3. 実際に表示されたメッセージの `File` の行からファイル名と行番号を，最後の行からエラーの種類を読み取れ．メッセージとコードを見比べ，どこに誤りがあるか説明せよ．
+4. `sample2.py` の誤りをVS Codeで修正して保存せよ．同じコマンドで再実行し，「こんにちは」が表示されることを確認せよ．
 ````
 
 ````{hidden-answer} 解答例
-`sample.py` の1行目に `SyntaxError` が出ている．文字列の末尾に二重引用符を加える．
+`sample2.py` の1行目に `SyntaxError` が出ている．文字列を閉じる二重引用符がないので，閉じ括弧の直前に加える．
 
 ```python
 print("こんにちは")
+```
+
+**出力例**
+
+```text
+こんにちは
 ```
 ````
 
@@ -636,12 +629,12 @@ python3 plot_example.py
 
 | 場面 | 基準となる場所 | 例 |
 | --- | --- | --- |
-| シェルのコマンド引数 | シェルのカレントディレクトリ | `Fresh2` フォルダから `python3 11/main.py` を実行する |
-| Pythonの `open` や `savefig` | Pythonプロセスのカレントディレクトリ | `Fresh2` フォルダから起動すると `fig.savefig("graph.png")` は `Fresh2` フォルダに保存する |
-| VS CodeのMarkdownプレビューの画像リンク | 通常はMarkdownファイルのあるフォルダ | `11` フォルダ内の `README.md` の `./graph.png` は同じフォルダの画像を指す |
-| Pythonでスクリプトの場所を基準にする方法 | `Path(__file__).resolve().parent` で得るスクリプトのフォルダ | `11/main.py` の実行なら `11` フォルダが基準になる．シンボリックリンクの場合はリンク先の位置を使う |
+| シェルのコマンド引数 | シェルのカレントディレクトリ | `Fresh2` フォルダから `python3 11/plot_example.py` を実行する |
+| Pythonの `open` や `savefig` | Pythonプロセスのカレントディレクトリ | `Fresh2` フォルダから起動すると `fig.savefig("square.png")` は `Fresh2` フォルダに保存する |
+| VS CodeのMarkdownプレビューの画像リンク | 通常はMarkdownファイルのあるフォルダ | `11` フォルダ内の `README.md` の `./square.png` は同じフォルダの画像を指す |
+| Pythonでスクリプトの場所を基準にする方法 | `Path(__file__).resolve().parent` で得るスクリプトのフォルダ | `11/plot_example.py` の実行なら `11` フォルダが基準になる．シンボリックリンクの場合はリンク先の位置を使う |
 
-![Fresh2と11のどちらから実行するかでgraph.pngの保存先が変わり，READMEの画像リンクはREADMEの場所を基準とする図](./figs/11/relative_path_bases.svg)
+![Fresh2と11のどちらからplot_example.pyを実行するかでsquare.pngの保存先が変わり，READMEの画像リンクはREADMEの場所を基準とする図](./figs/11/relative_path_bases.svg)
 
 **シンボリックリンク**：別のファイルやフォルダを指すファイル．スクリプトの場所を基準にする方法は発展的課題1で扱う．
 
