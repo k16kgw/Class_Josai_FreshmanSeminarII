@@ -198,7 +198,7 @@ ls -l
 ```
 ````
 
-````{hidden-answer} 解答例
+````{visible-answer} 解答例
 ```sh
 pwd
 cd ..
@@ -280,7 +280,7 @@ print("こんにちは")
 ```
 ````
 
-````{hidden-answer} 解答例
+````{visible-answer} 解答例
 Vimを開いた状態で，`i` → 次のコードを入力 → Escキー → `:wq` → Returnキーの順に操作する．
 
 ```python
@@ -388,7 +388,7 @@ python3 sample.py
 ```
 ````
 
-````{hidden-answer} 解答例
+````{visible-answer} 解答例
 ```python
 print("保存を確認しました")
 ```
@@ -421,7 +421,7 @@ cd ./11
 ```
 ````
 
-````{hidden-answer} 解答例
+````{visible-answer} 解答例
 ```sh
 python3 11/sample.py
 ```
@@ -467,7 +467,7 @@ python3 11/sample.py
 4. `sample2.py` の誤りをVS Codeで修正して保存せよ．同じコマンドで再実行し，「こんにちは」が表示されることを確認せよ．
 ````
 
-````{hidden-answer} 解答例
+````{visible-answer} 解答例
 `sample2.py` の1行目に `SyntaxError` が出ている．文字列を閉じる二重引用符がないので，閉じ括弧の直前に加える．
 
 ```python
@@ -689,7 +689,7 @@ python3 plot_example.py
 「編集前後の比較」で編集した `plot_example.py` の横軸ラベルだけを「入力値」に変更する手順をREADMEに書け．対象ファイル・変更する内容・維持する条件・確認の手順を記すこと．時間に余裕があれば，その手順どおりに編集・実行せよ．
 ```
 
-````{hidden-answer} 解答例
+````{visible-answer} 解答例
 ```md
 ## 横軸ラベルの変更
 
