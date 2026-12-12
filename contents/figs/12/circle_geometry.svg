@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="740" height="340" viewBox="0 0 740 340" role="img" aria-labelledby="title">
+  <title id="title">円の外接長方形とクリック位置</title>
+  <rect width="740" height="340" fill="white"/>
+  <rect x="132" y="69" width="192" height="192" fill="none" stroke="#35678e" stroke-width="2" stroke-dasharray="7 5"/>
+  <circle cx="228" cy="165" r="96" fill="#eaf3f9" stroke="#35678e" stroke-width="2"/>
+  <path d="M228 165H324" fill="none" stroke="#35678e" stroke-width="2"/>
+  <g fill="#35678e">
+    <circle cx="228" cy="165" r="4"/>
+    <circle cx="132" cy="69" r="4"/>
+    <circle cx="324" cy="261" r="4"/>
+  </g>
+  <g fill="#b84e32">
+    <circle cx="273" cy="133" r="5"/>
+    <circle cx="324" cy="165" r="5"/>
+    <circle cx="394" cy="212" r="5"/>
+  </g>
+  <g fill="none" stroke="#b84e32" stroke-width="1.5">
+    <path d="M278 132 363 105H410"/>
+    <path d="M329 165H410"/>
+    <path d="M399 212H410"/>
+  </g>
+  <g fill="#182b3a" font-family="Hiragino Sans, Noto Sans CJK JP, sans-serif" font-size="18">
+    <text x="36" y="48">左上 (cₓ − r, cᵧ − r)</text>
+    <text x="325" y="290">右下 (cₓ + r, cᵧ + r)</text>
+    <text x="138" y="197">中心 (cₓ, cᵧ)</text>
+    <text x="239" y="190">半径 r</text>
+    <text x="420" y="111">内側のクリック：当たり</text>
+    <text x="420" y="171">境界のクリック：当たり</text>
+    <text x="420" y="218">外側のクリック：はずれ</text>
+  </g>
+</svg>

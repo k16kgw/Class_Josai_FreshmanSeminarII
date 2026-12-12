@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="850" height="310" viewBox="0 0 850 310" role="img" aria-labelledby="title">
+  <title id="title">ゲームの入力・処理・状態・出力</title>
+  <defs>
+    <marker id="arrow" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto" markerUnits="userSpaceOnUse">
+      <path d="M0 0 9 4.5 0 9z" fill="#35678e"/>
+    </marker>
+  </defs>
+  <rect width="850" height="310" fill="white"/>
+  <g fill="#eaf3f9" stroke="#35678e" stroke-width="2">
+    <rect x="22" y="121" width="160" height="72" rx="8"/>
+    <rect x="237" y="121" width="175" height="72" rx="8"/>
+    <rect x="467" y="121" width="180" height="72" rx="8"/>
+    <rect x="701" y="121" width="127" height="72" rx="8"/>
+  </g>
+  <rect x="208" y="15" width="232" height="46" rx="8" fill="#fff2eb" stroke="#b84e32" stroke-width="2"/>
+  <g stroke="#35678e" stroke-width="2" fill="none" marker-end="url(#arrow)">
+    <path d="M182 157H231"/>
+    <path d="M412 157H461"/>
+    <path d="M647 157H695"/>
+    <path d="M764 193V265H102V199"/>
+    <path d="M324 61V115"/>
+  </g>
+  <g fill="#182b3a" font-family="Hiragino Sans, Noto Sans CJK JP, sans-serif" text-anchor="middle">
+    <text x="324" y="44" font-size="18">時間経過など</text>
+    <text x="208" y="109" font-size="17">操作を入力</text>
+    <text x="102" y="165" font-size="20" font-weight="bold">プレイヤー</text>
+    <text x="324" y="165" font-size="20" font-weight="bold">ルールで処理</text>
+    <text x="557" y="149" font-size="20" font-weight="bold">状態の更新</text>
+    <text x="557" y="176" font-size="16">得点・位置など</text>
+    <text x="765" y="149" font-size="20" font-weight="bold">出力</text>
+    <text x="765" y="176" font-size="16">画面・音など</text>
+    <text x="425" y="252" font-size="18">出力を受けて次の操作を決める</text>
+  </g>
+</svg>
