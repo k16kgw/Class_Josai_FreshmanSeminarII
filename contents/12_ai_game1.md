@@ -78,9 +78,13 @@
 
 次の二つの指示を比較する．
 
+**指示A**
+
 ```text
 Pythonで面白いゲームを作ってください．
 ```
+
+**指示B**
 
 ```text
 Python 3とtkinterを使って，円をクリックするゲームを作ってください．
@@ -90,8 +94,8 @@ Python 3とtkinterを使って，円をクリックするゲームを作って�
 5点でクリアとし，その後は得点を増やさないようにします．
 ```
 
-- **条件を指定しない指示**：「面白いゲーム」とだけ述べており，ゲームの種類・操作・クリア条件は決まっていない．
-- **クリックゲームの指示**：クリックという入力，得点という状態，加点のルール，5点でクリアという終了条件を指定している．
+- **指示A**：「面白いゲーム」とだけ述べており，ゲームの種類・操作・クリア条件は決まっていない．
+- **指示B**：クリックという入力，得点という状態，加点のルール，5点でクリアという終了条件を指定している．
 
 **仕様書の項目を揃え，項目の中身をゲームに合わせて変える**．「ルール」に書く内容を比べる．
 
@@ -117,7 +121,7 @@ Python 3とtkinterを使って，円をクリックするゲームを作って�
 
 まずNotebookのセルでGUIの基本を確認する．後半の演習では第11回と同じようにPythonファイルを作成し，ターミナルから実行する．
 
-**tkinter**：[Pythonの標準ライブラリ](https://docs.python.org/ja/3/library/tkinter.html)にあるGUIを作成するためのモジュール．利用するPython環境にTkが組み込まれている必要がある．
+**tkinter**：[Pythonの標準ライブラリ](https://docs.python.org/ja/3/library/tkinter.html)にあるGUIを作成するためのモジュール．利用するPython環境にTkが組み込まれている必要がある．この講義ではTk 8.6以上を備えたPython 3環境で実行する．
 
 プログラムを実行するとターミナルとは別にウィンドウが開く．
 
@@ -135,52 +139,86 @@ Python 3とtkinterを使って，円をクリックするゲームを作って�
 
 ### 作業の準備
 
-第11回と同じPython環境を使用する．今回は `~/Fresh2/12` を作業フォルダとする．
+今回は `~/Fresh2/12` を作業フォルダとする．
 
 ```sh
 mkdir -p ~/Fresh2/12
 cd ~/Fresh2/12
 pwd
-python3 -m tkinter
 ```
 
-最後のコマンドでTkの確認用ウィンドウが表示されることを確認し，閉じる．第11回で `python` を使用した場合は，同じPython環境で `python -m tkinter` を実行し，以降もコマンドを読み替える．
-
-```{tip} 注意：ウィンドウが表示されない場合
-- **別のアプリが前面にある場合**：Tkのウィンドウが開いていても，ターミナルなどが前面に戻るとその後ろに隠れることがある．macOSでは [Mission Control](https://support.apple.com/ja-jp/guide/mac-help/mh35798/26/mac/26) を開き，Tkのウィンドウが見つかったら選択する．
-- **実行環境**：`ModuleNotFoundError` などが表示された場合は，Tkを利用できる授業用Python環境で実行しているか確認する．
-- **エラーの記録**：解決しない場合は表示を控えて教員に相談する．環境を変更する前に教員の案内を確認すること．
-```
+後半のPythonファイルもTk 8.6以上を備えたPython環境で実行する．ターミナルとNotebookで別のPythonが選ばれることがあるため，両方を確認する．
 
 ### VS CodeでのNotebookの準備
 
 1. VS Codeで `~/Fresh2/12` フォルダを開く．Notebookの編集にはVS CodeのJupyter拡張機能を使う．
 2. `⇧⌘P` でコマンドパレットを開き，`Create: New Jupyter Notebook` を選ぶ．作成したNotebookを `12.ipynb` として `12` フォルダに保存する．
-3. Notebookの右上からカーネルを選ぶ．先ほどターミナルでTkのウィンドウが開いたPython環境を選ぶ．
+3. Notebookの右上からカーネルを選ぶ．まず第11回に使用したPython環境を選び，次の手順でTkの版を確認する．
 4. Markdownセルに `# 第12回　生成AIとPythonでゲームを作ろうI` と記入する．次の節から実行するPythonコードはCodeセルに入力する．
 
 カーネルの選択やNotebookの作成で迷った場合は[VS Code公式ガイド：Jupyter Notebook](https://code.visualstudio.com/docs/datascience/jupyter-notebooks)を参照する．
 
+### Tkの版の確認
+
+最初のCodeセルで次を実行する．
+
+```python
+import tkinter as tk
+print("Tk:", tk.TkVersion)
+```
+
+ターミナルでも次を実行する．
+
+```sh
+python3 -c "import tkinter as tk; print('Tk:', tk.TkVersion)"
+```
+
+**両方とも `Tk: 8.6` 以上**と表示されたら次へ進む．版が8.5以下の場合やエラーが出た場合は，以下の「Tk 8.6以上の環境への切り替え・導入」の手順を実施すること．
+
+````{dropdown} Tk 8.6以上の環境への切り替え・導入
+Pythonのバージョン番号だけではTkの版は決まらない．macOSに付属するPython 3.9ではTk 8.5が使われる場合がある．[Python公式サイトのmacOS向け案内](https://www.python.org/download/mac/tcltk/)でも，macOS付属のTk 8.5を使う環境での不具合が案内されている．ターミナルで第11回から `python` を使用している場合は，上の `python3` を `python` に置き換えて確認する．
+
+1. **既存の環境を探す**：Notebook右上のカーネル名をクリックし，`Select Another Kernel...` → `Python Environments` から別のPythonを選ぶ．上のCodeセルを実行し直してTkの版を確認する．条件を満たす環境があれば，新たにインストールする必要はない．
+2. **利用できる環境がない場合**：自分のMacでは[Python公式サイトのmacOS用Python 3.14](https://www.python.org/downloads/release/python-3146/)からインストーラをダウンロードし，`.pkg` を開いて案内に従う．macOS付属のPythonを削除・変更しない．学内端末などインストールできない場合は教員に相談する．Tkだけを `pip` で更新する操作は行わない．
+3. **Notebookで再確認**：VS Codeで `12.ipynb` を開き直し，右上から導入したPythonをカーネルに選ぶ．`ipykernel` のインストールを求められたらVS Codeの案内に従う．上のCodeセルを再実行し，Tkの版を確認する．
+4. **ターミナルで再確認**：Python 3.14を導入した場合は，ターミナルで次を実行する．Tkが8.6以上と表示されたら，後半のPythonファイルも `python3.14 ファイル名.py` の形で実行する．導入後も古いPythonが選ばれることがあるため，`python3 --version` の表示だけで判断しない．
+
+   ```sh
+   python3.14 -c "import tkinter as tk; print('Tk:', tk.TkVersion)"
+   ```
+
+参考：[Python公式ドキュメント：macOSへのインストール](https://docs.python.org/3.14/using/mac.html)，[VS Code公式ドキュメント：Notebookのカーネル管理](https://code.visualstudio.com/docs/datascience/jupyter-kernel-management)．
+````
+
 ### ウィンドウの表示
 
-次のコードを1つのCodeセルで実行する．「こんにちは」と書かれたウィンドウが開くことを確認し，閉じてから次のセルへ進む．
+次のコードを1つのCodeセルで実行する．Notebookの出力欄とは別に「最初のウィンドウ」が開き，その中央に「こんにちは」と表示される．表示を確認したらウィンドウを閉じて次のセルへ進む．
 
 ```python
 import tkinter as tk
 
 root = tk.Tk()
 root.title("最初のウィンドウ")
+root.geometry("320x160")
 
 label = tk.Label(root, text="こんにちは")
-label.pack()
+label.pack(expand=True)
 
 root.mainloop()
 ```
 
 ```{dropdown} コードの補足
 - **モジュールの読み込み**：`import tkinter as tk` で `tkinter` を `tk` という短い名前で使えるようにする．
-- **文字の表示**：`tk.Label(root, text="こんにちは")` でウィンドウ内にラベルを作り，`label.pack()` で配置する．
+- **ウィンドウの大きさ**：`root.geometry("320x160")` で表示領域の幅を320ピクセル，高さを160ピクセルにする．
+- **文字の表示**：`tk.Label(root, text="こんにちは")` でラベルを作り，`label.pack(expand=True)` で中央に配置する．
 - **操作の受付**：`root.mainloop()` が動いている間はウィンドウで操作を受け付ける．ウィンドウを閉じるとCodeセルの実行が終わる．
+```
+
+```{tip} 注意：ウィンドウが表示されない場合
+- **白いウィンドウに文字が見えない場合**：Tkの版を確認する．8.5以下なら「Tk 8.6以上の環境への切り替え・導入」の手順に従い，環境を切り替えてからコード全体を実行し直す．
+- **ウィンドウが見当たらない場合**：[Mission Control](https://support.apple.com/ja-jp/guide/mac-help/mh35798/26/mac/26) で開いているウィンドウを探す．VS Codeやターミナルの後ろに隠れていることもある．
+- **実行環境**：`ModuleNotFoundError` などが表示された場合は，Tkを利用できる授業用Python環境で実行しているか確認する．
+- **エラーの記録**：解決しない場合は表示を控えて教員に相談する．環境を変更する前に教員の案内を確認すること．
 ```
 
 ### 描画領域の座標
@@ -195,14 +233,24 @@ root.mainloop()
 
 ### 図形の描画
 
-`Canvas` に長方形や円を描く部分を示す．実際に動かすときは次の小節のコード全体を実行する．
+次のコードを新しいCodeセルで実行する．長方形と円が表示されることを確認し，ウィンドウを閉じてから次へ進む．
 
 ```python
+import tkinter as tk
+
+root = tk.Tk()
+root.title("図形の描画")
+canvas = tk.Canvas(root, width=400, height=300, bg="white")
+canvas.pack()
+
 canvas.create_rectangle(20, 20, 100, 80, fill="skyblue")
 canvas.create_oval(180, 130, 220, 170, fill="tomato", outline="")
+
+root.mainloop()
 ```
 
 ```{dropdown} コードの補足
+- **描画領域の準備**：`tk.Canvas(root, width=400, height=300, bg="white")` で白い描画領域を作り，`pack()` で配置する．
 - **座標の指定**：最初の2引数は左上，次の2引数は右下の座標を表す．
 - **長方形の描画**：`create_rectangle` は指定された2点を対角とする長方形を描く．
 - **楕円と円の描画**：`create_oval` は指定した長方形に収まる楕円を描く．長方形の幅と高さが同じなら円になる．
@@ -218,19 +266,9 @@ $$
 
 ### 入力イベントとイベントループ
 
-**イベント**：マウスのクリックやキーの入力など，GUIが処理する出来事．
-
-ターミナルで文字を入力させる `input()` とは異なり，GUIではイベントが発生したときに特定の関数が呼び出されるように設定できる．
-
-```python
-canvas.bind("<Button-1>", on_click)
-```
-
-この例は，`Canvas` 上でマウスの左ボタンが押されたときに `on_click` 関数を呼び出す設定である．`on_click` はあらかじめ定義しておく．関数名の後ろに丸括弧を付けないのは，ここで関数を実行するのではなく，イベントが発生したときの処理として登録するためである．
-
-イベントが発生したときに呼び出される関数を**コールバック**という．クリックされた位置は関数が受け取る `event` の `event.x` と `event.y` から取得できる．
-
-**イベントループ**：イベントを受け付け，対応する処理を実行し，画面を更新するための仕組み．`tkinter` では `mainloop()` がこれを担う．今回は自分で `while True` を書いて入力を待つのではなく，`mainloop()` にイベントの受付を任せる．
+- **イベント**：クリックやキー入力など，GUIが処理する出来事．
+- **コールバック**：イベントが発生したときに呼び出される関数．次のコードでは `on_click` がこれに当たる．
+- **イベントループ**：イベントを受け付け，対応する処理を実行して画面を更新する仕組み．`root.mainloop()` で開始する．
 
 次のコードを新しいCodeセルで実行する．描画領域をクリックして座標がセルの出力欄に表示されることを確認し，ウィンドウを閉じる．
 
@@ -255,7 +293,11 @@ canvas.bind("<Button-1>", on_click)
 root.mainloop()
 ```
 
-`on_click` の `print` はクリック座標をNotebookの出力欄へ表示する．
+```{dropdown} コードの補足
+- **クリックの登録**：`canvas.bind("<Button-1>", on_click)` はCanvas上で左ボタンが押されたときに `on_click` を呼び出す．`on_click` に `()` を付けず，関数そのものを登録する．
+- **クリック位置**：呼び出された関数は `event` を受け取る．`event.x` と `event.y` はCanvas内の座標を表す．
+- **出力先**：`print` はクリック座標をNotebookの出力欄へ表示する．
+```
 
 ## 演習：ターゲットクリックゲーム
 
