@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="620" height="500" viewBox="0 0 620 500" role="img" aria-labelledby="title desc">
+  <title id="title">動く障害物の回避ゲームの開始前画面の模式図</title>
+  <desc id="desc">横480縦320の白いCanvas．青い円は中心240,290，半径12．赤い円は中心100,80と380,130と240,180，半径18．上に経過時間0.0/15秒，下にスタート／もう一度ボタン．</desc>
+  <rect width="620" height="500" fill="white"/>
+  <text x="310" y="30" text-anchor="middle" fill="#182b3a" font-family="Hiragino Sans, Noto Sans CJK JP, sans-serif" font-size="19">開始前の画面（模式図）</text>
+  <rect x="62" y="52" width="496" height="416" rx="8" fill="#eaf3f9" stroke="#35678e" stroke-width="2"/>
+  <path d="M62 87 H558" stroke="#35678e" stroke-width="2"/>
+  <text x="310" y="109" text-anchor="middle" fill="#182b3a" font-family="Hiragino Sans, Noto Sans CJK JP, sans-serif" font-size="17">経過時間：0.0 / 15 秒</text>
+  <rect x="70" y="122" width="480" height="320" fill="white" stroke="#93adbf" stroke-width="1"/>
+  <circle cx="170" cy="202" r="18" fill="#b84e32"/>
+  <circle cx="450" cy="252" r="18" fill="#b84e32"/>
+  <circle cx="310" cy="302" r="18" fill="#b84e32"/>
+  <circle cx="310" cy="412" r="12" fill="#35678e"/>
+  <text x="310" y="151" text-anchor="middle" fill="#182b3a" font-family="Hiragino Sans, Noto Sans CJK JP, sans-serif" font-size="17">スタートを押してください．</text>
+  <rect x="229" y="447" width="162" height="20" rx="5" fill="white" stroke="#35678e" stroke-width="1.5"/>
+  <text x="310" y="462" text-anchor="middle" fill="#182b3a" font-family="Hiragino Sans, Noto Sans CJK JP, sans-serif" font-size="14">スタート／もう一度</text>
+</svg>

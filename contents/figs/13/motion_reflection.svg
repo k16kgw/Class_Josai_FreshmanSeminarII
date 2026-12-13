@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="880" height="440" viewBox="0 0 880 440" role="img" aria-labelledby="title desc">
+  <title id="title">位置と速度による移動，右壁での反射</title>
+  <desc id="desc">Canvasのx軸は右向き，y軸は下向き．中心xが460，速度100ピクセル毎秒，時間差0.05秒なら候補位置は465．半径18で幅480の右端では中心の上限462に戻し，速度をマイナス100にする．図の距離は模式的．</desc>
+  <rect width="880" height="440" fill="white"/>
+  <text x="440" y="41" fill="#182b3a" text-anchor="middle" font-size="23" font-family="Hiragino Sans, Noto Sans CJK JP, sans-serif">位置の更新と右壁での反射</text>
+  <rect x="60" y="80" width="360" height="268" fill="#f7fbfd" stroke="#35678e" stroke-width="2"/>
+  <line x1="72" y1="103" x2="185" y2="103" stroke="#35678e" stroke-width="2"/>
+  <line x1="72" y1="103" x2="72" y2="206" stroke="#35678e" stroke-width="2"/>
+  <line x1="237" y1="212" x2="309" y2="265" stroke="#b84e32" stroke-width="3"/>
+  <path d="M185 103 L175 97 L175 109 Z M72 206 L66 196 L78 196 Z" fill="#35678e"/>
+  <path d="M309 265 L297 262 L304 253 Z" fill="#b84e32"/>
+  <circle cx="237" cy="212" r="22" fill="#b84e32" opacity="0.75"/>
+  <circle cx="237" cy="212" r="3" fill="#182b3a"/>
+  <g font-family="Hiragino Sans, Noto Sans CJK JP, sans-serif" font-size="18" fill="#182b3a">
+    <text x="190" y="100">x：右へ増加</text>
+    <text x="78" y="233">y：下へ増加</text>
+    <text x="276" y="195">現在位置</text>
+    <text x="83" y="320" fill="#b84e32">速度と時間差による変位</text>
+    <text x="60" y="380" font-size="16">左の矢印と円は方向を示す模式図</text>
+  </g>
+  <rect x="478" y="80" width="350" height="268" rx="8" fill="#eaf3f9" stroke="#35678e" stroke-width="2"/>
+  <g font-family="Hiragino Sans, Noto Sans CJK JP, sans-serif" font-size="19" fill="#182b3a">
+    <text x="501" y="118">右壁での計算例</text>
+    <text x="501" y="161">現在の中心：460</text>
+    <text x="501" y="196">速度：100 ピクセル/秒</text>
+    <text x="501" y="231">時間差：0.05 秒</text>
+    <text x="501" y="266">候補位置：465</text>
+    <text x="501" y="301" fill="#b84e32">上限462に戻し，速度は -100</text>
+  </g>
+  <text x="440" y="415" text-anchor="middle" font-family="Hiragino Sans, Noto Sans CJK JP, sans-serif" font-size="17" fill="#182b3a">Canvas幅480・円の半径18のとき，中心の右端は462</text>
+</svg>
