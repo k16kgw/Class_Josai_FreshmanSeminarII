@@ -19,14 +19,6 @@
 | [第8回：乱数](./8_numerical3_colab.md) | ターゲットの位置を決める |
 | [第11回：エディタとターミナル](./11_unix_editor.md) | コードの保存・実行・差分確認・READMEの作成 |
 
-### 今回の進め方
-
-| 時間 | 内容 | 作業方法 |
-| --- | --- | --- |
-| 前半35分 | ゲームの構造10分，仕様と生成AIの役割10分，GUIと座標15分 | 講義と教員による実演 |
-| 中盤35分 | ターゲットクリックゲームの動作確認と読解 | 全員が同じコードを使う共通演習 |
-| 後半35分 | 自分のルールを加えたゲームの制作 | 各自が生成AIに指示して取り組む課題 |
-
 ## ゲームの構造
 
 ### 入力・状態・ルール・出力
@@ -44,7 +36,7 @@
 | ブロック崩し | パドルの移動 | ボールの位置・速度，残りブロック | 衝突や時間経過に応じて状態を更新する |
 | ターゲットクリックゲーム | マウスのクリック | 円の位置，得点 | 円をクリックしたか判定し，得点と円の位置を更新する |
 
-**状態**：ゲームの進行中に保持する情報．例えばプレイヤーの位置，得点，残り時間などである．Pythonでは変数やリストなどで表現できる．
+**状態**：ゲームの進行中に保持する情報．Pythonでは変数やリストなどで表現できる．
 
 **ルール**：入力や現在の状態に応じて，次の状態をどのように決めるかを定めたもの．Pythonでは条件分岐や計算などで表現できる．
 
@@ -70,9 +62,19 @@
 
 ### 目的と仕様
 
-**目的**：何を実現したいかという考え．例えば，マウス操作で遊べるゲームを作りたい，反射神経を使うゲームにしたいなどである．
+**目的**：ゲームで何を実現したいかを示したもの．
 
-**仕様**：プログラムが満たすべき具体的な条件．例えば，円をクリックすると1点を加え，5点でクリアにするなどである．
+目的の例：
+
+- マウス操作だけで遊べるゲームを作る．
+- 反応の速さを競うゲームを作る．
+
+**仕様**：プログラムが満たすべき具体的な条件．
+
+仕様の例：
+
+- 円をクリックすると得点に1点を加える．
+- 得点が5点に達するとクリアになる．
 
 次の二つの指示を比較する．
 
@@ -88,9 +90,15 @@ Python 3とtkinterを使って，円をクリックするゲームを作って�
 5点でクリアとし，その後は得点を増やさないようにします．
 ```
 
-一つ目では，どのようなゲームを面白いと考えるか，何を入力するか，何をもってクリアとするかが決まっていない．二つ目では，少なくともゲームの入力，状態，ルール，終了条件が具体的に決まっている．
+- **条件を指定しない指示**：「面白いゲーム」とだけ述べており，ゲームの種類・操作・クリア条件は決まっていない．
+- **クリックゲームの指示**：クリックという入力，得点という状態，加点のルール，5点でクリアという終了条件を指定している．
 
-**仕様書の項目を揃え，項目の中身をゲームに合わせて変える**．例えば「ルール」にはクリックゲームなら円に当たったときの処理，迷路なら壁にぶつかったときの処理を書く．再挑戦に対応しないゲームなら「再挑戦なし」と明記する．
+**仕様書の項目を揃え，項目の中身をゲームに合わせて変える**．「ルール」に書く内容を比べる．
+
+- **クリックゲーム**：円に当たったときの処理を書く．
+- **迷路**：壁にぶつかったときの処理を書く．
+
+再挑戦に対応しないゲームなら「再挑戦なし」と明記する．
 
 | 項目 | 考えること |
 | --- | --- |
@@ -107,7 +115,7 @@ Python 3とtkinterを使って，円をクリックするゲームを作って�
 
 ### ウィンドウと描画領域
 
-第11回に続いてターミナルからPythonプログラムを実行する．実行後の操作にはウィンドウ内のボタンなどを使うGUIを用いる．
+まずNotebookのセルでGUIの基本を確認する．後半の演習では第11回と同じようにPythonファイルを作成し，ターミナルから実行する．
 
 **tkinter**：[Pythonの標準ライブラリ](https://docs.python.org/ja/3/library/tkinter.html)にあるGUIを作成するためのモジュール．利用するPython環境にTkが組み込まれている必要がある．
 
@@ -139,13 +147,23 @@ python3 -m tkinter
 最後のコマンドでTkの確認用ウィンドウが表示されることを確認し，閉じる．第11回で `python` を使用した場合は，同じPython環境で `python -m tkinter` を実行し，以降もコマンドを読み替える．
 
 ```{tip} 注意：ウィンドウが表示されない場合
+- **別のアプリが前面にある場合**：Tkのウィンドウが開いていても，ターミナルなどが前面に戻るとその後ろに隠れることがある．macOSでは [Mission Control](https://support.apple.com/ja-jp/guide/mac-help/mh35798/26/mac/26) を開き，Tkのウィンドウが見つかったら選択する．
 - **実行環境**：`ModuleNotFoundError` などが表示された場合は，Tkを利用できる授業用Python環境で実行しているか確認する．
 - **エラーの記録**：解決しない場合は表示を控えて教員に相談する．環境を変更する前に教員の案内を確認すること．
 ```
 
-### ウィンドウ表示の実演
+### VS CodeでのNotebookの準備
 
-教員による実演として，次のコードを実行する．
+1. VS Codeで `~/Fresh2/12` フォルダを開く．Notebookの編集にはVS CodeのJupyter拡張機能を使う．
+2. `⇧⌘P` でコマンドパレットを開き，`Create: New Jupyter Notebook` を選ぶ．作成したNotebookを `12.ipynb` として `12` フォルダに保存する．
+3. Notebookの右上からカーネルを選ぶ．先ほどターミナルでTkのウィンドウが開いたPython環境を選ぶ．
+4. Markdownセルに `# 第12回　生成AIとPythonでゲームを作ろうI` と記入する．次の節から実行するPythonコードはCodeセルに入力する．
+
+カーネルの選択やNotebookの作成で迷った場合は[VS Code公式ガイド：Jupyter Notebook](https://code.visualstudio.com/docs/datascience/jupyter-notebooks)を参照する．
+
+### ウィンドウの表示
+
+次のコードを1つのCodeセルで実行する．「こんにちは」と書かれたウィンドウが開くことを確認し，閉じてから次のセルへ進む．
 
 ```python
 import tkinter as tk
@@ -159,7 +177,11 @@ label.pack()
 root.mainloop()
 ```
 
-`import tkinter as tk` でモジュールを `tk` という短い名前で使う．`tk.Label(root, text="こんにちは")` は `root` の中に文字を表示する部品を作る．`mainloop()` が動いている間はウィンドウで操作を受け付け，閉じるとターミナルに戻る．
+```{dropdown} コードの補足
+- **モジュールの読み込み**：`import tkinter as tk` で `tkinter` を `tk` という短い名前で使えるようにする．
+- **文字の表示**：`tk.Label(root, text="こんにちは")` でウィンドウ内にラベルを作り，`label.pack()` で配置する．
+- **操作の受付**：`root.mainloop()` が動いている間はウィンドウで操作を受け付ける．ウィンドウを閉じるとCodeセルの実行が終わる．
+```
 
 ### 描画領域の座標
 
@@ -173,14 +195,18 @@ root.mainloop()
 
 ### 図形の描画
 
-`Canvas` に長方形や円を描くことができる．
+`Canvas` に長方形や円を描く部分を示す．実際に動かすときは次の小節のコード全体を実行する．
 
 ```python
 canvas.create_rectangle(20, 20, 100, 80, fill="skyblue")
 canvas.create_oval(180, 130, 220, 170, fill="tomato", outline="")
 ```
 
-いずれも最初の2引数は左上，次の2引数は右下の座標を表す．`create_oval` は指定した長方形に収まる楕円を描く．長方形の幅と高さを同じにすると円になる．
+```{dropdown} コードの補足
+- **座標の指定**：最初の2引数は左上，次の2引数は右下の座標を表す．
+- **長方形の描画**：`create_rectangle` は指定された2点を対角とする長方形を描く．
+- **楕円と円の描画**：`create_oval` は指定した長方形に収まる楕円を描く．長方形の幅と高さが同じなら円になる．
+```
 
 中心 $(c_x,c_y)$，半径 $r$ の円を描くには，次の二つの座標を指定する．
 
@@ -206,9 +232,34 @@ canvas.bind("<Button-1>", on_click)
 
 **イベントループ**：イベントを受け付け，対応する処理を実行し，画面を更新するための仕組み．`tkinter` では `mainloop()` がこれを担う．今回は自分で `while True` を書いて入力を待つのではなく，`mainloop()` にイベントの受付を任せる．
 
+次のコードを新しいCodeセルで実行する．描画領域をクリックして座標がセルの出力欄に表示されることを確認し，ウィンドウを閉じる．
+
+```python
+import tkinter as tk
+
+
+def on_click(event):
+    print(f"x = {event.x}, y = {event.y}")
+
+
+root = tk.Tk()
+root.title("クリック位置の確認")
+canvas = tk.Canvas(root, width=400, height=300, bg="white",
+                   highlightthickness=0, borderwidth=0)
+canvas.pack()
+
+canvas.create_rectangle(20, 20, 100, 80, fill="skyblue")
+canvas.create_oval(180, 130, 220, 170, fill="tomato", outline="")
+canvas.bind("<Button-1>", on_click)
+
+root.mainloop()
+```
+
+`on_click` の `print` はクリック座標をNotebookの出力欄へ表示する．
+
 ## 演習：ターゲットクリックゲーム
 
-講義ノートのコードをコピーして `~/Fresh2/12` に保存し，ターミナルから実行する．
+ここからはVS Codeで `.py` ファイルを作成する．講義ノートのコードをコピーして `~/Fresh2/12` に保存し，ターミナルから実行する．演習1〜4は授業中の確認用であり，**確認結果や演習で使ったファイルの提出は不要**である．
 
 <!--
 | 座標確認 | ゲーム操作 | 当たり判定 | 設定変更 |
@@ -521,12 +572,10 @@ GOAL = 3
 
 ### 作業の進め方
 
-| 時間の目安 | 作業 |
-| --- | --- |
-| 5分 | 作りたいゲームと追加・変更するルールを決める |
-| 8分 | 仕様を整理し，生成AIへ指示する |
-| 12分 | コードを保存・実行し，問題があれば修正する |
-| 10分 | 動作確認を行い，READMEに記録する |
+1. 作りたいゲームと追加・変更するルールを決める．
+2. 仕様を整理して生成AIへ指示する．
+3. コードを保存して実行し，問題があれば修正する．
+4. 動作を確認し，結果を `README.md` に記録する．
 
 ### 生成AIの選択
 
@@ -581,7 +630,7 @@ Python 3とtkinterを使って，ターゲットクリックゲームを作成�
 ・macOSの授業用Python 3環境で実行する．
 ・tkinterと標準ライブラリのみを利用する．
 ・外部の画像ファイルやネットワーク通信は使わない．
-・my_game.pyの1ファイルで実行できるようにする．
+・my_click_game.pyの1ファイルで実行できるようにする．
 ・状態の管理，入力の処理，判定，描画の箇所を説明する．
 ・今回の仕様を確認するための操作と期待結果を提案する．
 
@@ -592,10 +641,10 @@ Python 3とtkinterを使って，ターゲットクリックゲームを作成�
 
 ### 実行と修正
 
-生成されたコードを確認し，`my_game.py` として保存する．
+生成されたコードを確認し，`my_click_game.py` として保存する．
 
 ```sh
-python3 my_game.py
+python3 my_click_game.py
 ```
 
 ウィンドウが表示されたら実際に操作する．エラーが発生した場合は，どのような操作をしたか，どのようなエラーが表示されたかを確認する．生成AIへ修正を依頼するときは，該当するコード，エラー，期待していた動作を伝える．
@@ -604,7 +653,7 @@ python3 my_game.py
 
 少なくとも三つのテストを行う．基本機能，自分が追加した機能，終了または再挑戦に関する確認を含める．各テストでは実行する前に期待結果を考え，実際の結果と比較する．生成AIの提案したテストも，自分で妥当性を判断する．
 
-例えば，はずれで1点減るルールの場合には次のようなテストが考えられる．これは例であり，各自のゲームに応じて作成する．
+はずれで1点減るルールのテスト例を示す．追加したルールに合わせて操作と期待結果を決める．
 
 | 初期条件 | 操作 | 期待結果 | 実際の結果 |
 | --- | --- | --- | --- |
@@ -617,15 +666,17 @@ python3 my_game.py
 動作が期待結果と一致しなかった場合は，何が異なるかを記録し，必要なら生成AIに修正を依頼する．修正後は追加機能だけでなく，元から存在する機能も確認する．
 
 ````{warning} 課題：自分のルールを持つクリックゲーム
-1. [第%s節](#lesson12-target-spec)のターゲットクリックゲームを基に，ルールを少なくとも一つ変更または追加したGUIゲーム `my_game.py` を `tkinter` で作成せよ．
+1. [第%s節](#lesson12-target-spec)のターゲットクリックゲームを基に，ルールを少なくとも一つ変更または追加したGUIゲーム `my_click_game.py` を `tkinter` で作成せよ．
 2. 自分で作成したプロンプトを生成AIに入力し，生成されたコードを確認して実行せよ．
 3. 仕様に基づくテストを少なくとも三つ実施せよ．
-4. `README.md` にゲームの仕様，実行方法，自分で考えた変更，生成AIへの指示と採否の理由，テストの結果を記録せよ．また，入力を処理する箇所と得点などの状態を更新する箇所を自分の言葉で説明せよ．
+4. 後掲の[READMEの記入例](#assignment-12-answer)を参考に，ゲームの仕様，実行方法，自分で考えた変更，生成AIへの指示と採否の理由，テストの結果を `README.md` に記録せよ．入力を処理する箇所と得点などの状態を更新する箇所も自分の言葉で説明せよ．
 
 生成AIを使わずに取り組んだ場合は，その旨と自分で行った変更・確認を記録すること．
 ````
 
 <!-- 生成AIの出力は学生によって異なるため，課題には単一の解答コードを設けない． -->
+
+「まとめ」の後に[発展的課題2問](#advanced-assignments-12)を掲載している．
 
 (assignment-12-answer)=
 ### READMEの記入例
@@ -640,7 +691,7 @@ python3 my_game.py
 ## 実行方法
 
 ```sh
-python3 my_game.py
+python3 my_click_game.py
 ```
 
 ## 自分で考えた変更
@@ -670,7 +721,7 @@ WebClassの「第12回課題」から次の2ファイルを提出する．
 
 | 提出ファイル | 内容 |
 | --- | --- |
-| `my_game.py` | 自分で仕様を決めて作成・改良したゲーム |
+| `my_click_game.py` | 自分で仕様を決めて作成・改良したゲーム |
 | `README.md` | 仕様，実行方法，生成AIへの指示，コードの説明，動作確認の記録 |
 
 ゲームの機能の多さやコードの長さではなく，自分で仕様を考えたこと，仕様に沿って動作すること，コードと実行結果を確認できていることを重視する．授業時間内に完成しない場合は提出期限までに仕上げる．
@@ -695,3 +746,266 @@ WebClassの「第12回課題」から次の2ファイルを提出する．
 - **生成AIの出力の検証**：生成されたコードを実行して操作し，仕様と結果を比較する．問題があれば条件を明確にして修正する．
 
 次回は今回の開発手順を活用し，自分で考えたゲームの企画・制作・改良に取り組む．
+
+(advanced-assignments-12)=
+## 発展的課題（追加点対象，必ずしも取り組まなくて良い）
+
+発展的課題の提出は**任意**である．片方だけでも両方でも提出でき，内容に応じて追加点の対象とする．提出する場合は[発展的課題の提出方法](#advanced-submission-12)を確認すること．
+
+### 得点に応じたターゲットの縮小
+
+````{note} 発展的課題1：ターゲットの半径と当たり判定
+当たるたびに円が小さくなる版を作成せよ．`target_game.py` を複製して `shrinking_target.py` として保存し，次の仕様に変更せよ．
+
+- **クリア条件**：得点が8点に達するとクリアになる．
+- **円の半径**：初期値は20とする．当たりごとに2ずつ小さくし，下限は10とする．
+
+1. 描画と当たり判定には同じ半径を使え．当たりが出た後に円を再配置するときは，縮小後の半径で円全体がCanvasに収まる範囲を求めよ．
+2. 最初の当たりで半径が18になることを確認せよ．その円の中心から横に19ピクセルずれた，Canvas内の点を選んでクリックし，はずれになることを確かめよ．5点で半径10になり，6点・7点でも半径10のままであることを確認せよ．
+3. はずれでは半径が変わらず，8点でクリアし，「もう一度」で得点0・半径20・中央の円に戻ることを確認せよ．
+4. 通常課題の `README.md` に「発展的課題1」の見出しを付け，得点0・1・5・6の半径とクリア・再挑戦の確認結果を追記せよ．
+
+**ZIPに入れるファイル**：`shrinking_target.py`．
+````
+
+````{hidden-answer} 発展的課題1の解答例
+変更箇所は次のとおりである．
+
+```diff
+--- target_game.py
++++ shrinking_target.py
+@@ -4,13 +4,21 @@
+ WIDTH = 400
+ HEIGHT = 300
+ RADIUS = 20
+-GOAL = 5
++GOAL = 8
++MIN_RADIUS = 10
+
+ score = 0
+ target_x = WIDTH // 2
+ target_y = HEIGHT // 2
+
+
++def current_radius():
++    radius = RADIUS - 2 * score
++    if radius < MIN_RADIUS:
++        return MIN_RADIUS
++    return radius
++
++
+ def draw():
+     canvas.delete("all")
+     status.config(text=f"得点：{score} / {GOAL}")
+@@ -19,8 +27,9 @@
+         canvas.create_text(WIDTH // 2, HEIGHT // 2,
+                            text="クリア！", font=("TkDefaultFont", 24))
+     else:
+-        canvas.create_oval(target_x - RADIUS, target_y - RADIUS,
+-                           target_x + RADIUS, target_y + RADIUS,
++        radius = current_radius()
++        canvas.create_oval(target_x - radius, target_y - radius,
++                           target_x + radius, target_y + radius,
+                            fill="tomato", outline="")
+
+
+@@ -34,14 +43,15 @@
+     if score >= GOAL:
+         return
+
+-    if not is_hit(event.x, event.y, target_x, target_y, RADIUS):
++    if not is_hit(event.x, event.y, target_x, target_y, current_radius()):
+         status.config(text=f"得点：{score} / {GOAL}（はずれ）")
+         return
+
+     score += 1
+     if score < GOAL:
+-        target_x = random.randint(RADIUS, WIDTH - RADIUS)
+-        target_y = random.randint(RADIUS, HEIGHT - RADIUS)
++        radius = current_radius()
++        target_x = random.randint(radius, WIDTH - radius)
++        target_y = random.randint(radius, HEIGHT - radius)
+
+     draw()
+```
+
+**コードの補足**
+
+- **半径の計算**：得点から半径を求める．得点が0から7まで増えるとき，半径は順に20，18，16，14，12，10，10，10になる．
+- **半径を求める時点**：当たり判定には得点を増やす前の半径を使い，再配置には得点を増やした後の半径を使う．
+- **再挑戦**：`restart()` が得点を0に戻すため，半径も20に戻る．
+````
+
+### 制限時間と再挑戦
+
+クリックがなくても残り時間を更新するには，イベントループに処理を予約する．
+
+- [`root.after(100, tick)`](https://www.tcl-lang.org/man/tcl8.6/TclCmd/after.htm)：100ミリ秒後を目安に `tick` 関数を1回呼び出すよう予約する．`tick` の末尾で次の呼び出しを予約すると，クリックを待たずに表示を更新できる．
+- [`monotonic()`](https://docs.python.org/ja/3/library/time.html#time.monotonic)：時刻の手動変更などで逆戻りしない時計の値を秒で返す．開始時の値に30を加えて締切を記録し，そこから現在の値を引いて残り時間を求める．
+- [`ceil()`](https://docs.python.org/ja/3/library/math.html#math.ceil)：値以上の最小の整数を返す．例えば残り0.2秒は1秒と表示する．時間切れの判定には丸める前の値を使う．
+
+````{note} 発展的課題2：30秒の制限時間
+制限時間を設けた版を作成せよ．`target_game.py` を複製して `timed_target.py` として保存し，次の仕様に変更せよ．起動時と再挑戦時に残り時間を30秒に設定し，得点と残り時間をそれぞれ画面に表示する．
+
+1. クリックしなくても残り時間を更新せよ．30秒が経過する前に5点に達したら「クリア！」と表示し，残り時間の表示をその時点の値に止めよ．
+2. 5点に達する前に残り時間が0以下になったら「時間切れ」と表示して円を消せ．クリア後と時間切れ後のクリックでは得点を変えないこと．
+3. 「もう一度」を押すと得点0・残り30秒・中央の円に戻るようにせよ．プレイ中に「もう一度」を続けて押してもカウントダウンが重複しないことを確認せよ．
+4. **時間切れ**と**時間内のクリア**の両方を試し，それぞれの終了後にクリックして得点が変わらないことと，再挑戦で初期状態に戻ることを確認せよ．
+5. 通常課題の `README.md` に「発展的課題2」の見出しを付け，時間切れ・時間内クリア・再挑戦で行った操作と確認結果を追記せよ．
+
+**ZIPに入れるファイル**：`timed_target.py`．
+````
+
+````{hidden-answer} 発展的課題2の解答例
+変更箇所は次のとおりである．
+
+```diff
+--- target_game.py
++++ timed_target.py
+@@ -1,22 +1,30 @@
+ import random
+ import tkinter as tk
++from math import ceil
++from time import monotonic
+
+ WIDTH = 400
+ HEIGHT = 300
+ RADIUS = 20
+ GOAL = 5
++TIME_LIMIT = 30
+
+ score = 0
+ target_x = WIDTH // 2
+ target_y = HEIGHT // 2
++deadline = 0
++time_up = False
+
+
+ def draw():
+     canvas.delete("all")
+     status.config(text=f"得点：{score} / {GOAL}")
+
+-    if score >= GOAL:
++    if time_up:
+         canvas.create_text(WIDTH // 2, HEIGHT // 2,
++                           text="時間切れ", font=("TkDefaultFont", 24))
++    elif score >= GOAL:
++        canvas.create_text(WIDTH // 2, HEIGHT // 2,
+                            text="クリア！", font=("TkDefaultFont", 24))
+     else:
+         canvas.create_oval(target_x - RADIUS, target_y - RADIUS,
+@@ -28,10 +36,33 @@
+     return (x - cx) ** 2 + (y - cy) ** 2 <= radius ** 2
+
+
++def check_time():
++    global time_up
++
++    if time_up:
++        return True
++
++    seconds_left = deadline - monotonic()
++    if seconds_left <= 0:
++        time_up = True
++        clock.config(text="残り時間：0秒")
++        draw()
++        return True
++
++    clock.config(text=f"残り時間：{ceil(seconds_left)}秒")
++    return False
++
++
++def tick():
++    if score < GOAL:
++        check_time()
++    root.after(100, tick)
++
++
+ def on_click(event):
+     global score, target_x, target_y
+
+-    if score >= GOAL:
++    if score >= GOAL or check_time():
+         return
+
+     if not is_hit(event.x, event.y, target_x, target_y, RADIUS):
+@@ -47,10 +78,13 @@
+
+
+ def restart():
+-    global score, target_x, target_y
++    global score, target_x, target_y, deadline, time_up
+     score = 0
+     target_x = WIDTH // 2
+     target_y = HEIGHT // 2
++    deadline = monotonic() + TIME_LIMIT
++    time_up = False
++    clock.config(text=f"残り時間：{TIME_LIMIT}秒")
+     draw()
+
+
+@@ -61,6 +95,9 @@
+ status = tk.Label(root)
+ status.pack()
+
++clock = tk.Label(root)
++clock.pack()
++
+ canvas = tk.Canvas(root, width=WIDTH, height=HEIGHT,
+                    bg="white", highlightthickness=0, borderwidth=0)
+ canvas.pack()
+@@ -70,5 +107,6 @@
+
+ canvas.bind("<Button-1>", on_click)
+
+-draw()
++restart()
++tick()
+ root.mainloop()
+```
+
+**コードの補足**
+
+- **残り時間の更新**：`check_time()` で時間切れを判定し，残り時間を表示する．`tick()` は初回だけ直接呼び出し，以降は1回ずつ次の処理を予約する．
+- **時間切れの判定**：クリック処理でも締切を調べるため，次の画面更新を待っている間に締切を過ぎても加点されない．
+- **クリアと再挑戦**：クリア後は表示を更新しない．`restart()` は締切を更新するだけで `tick()` を呼び出さないため，再挑戦しても更新処理は増えない．
+````
+
+(advanced-submission-12)=
+### 発展的課題の提出方法
+
+発展的課題を提出する場合は，下の表にあるファイルを**1つのZIPファイルにまとめる**．ファイル名は `advanced12.zip` とし，WebClassの「第12回課題」に追加で提出する．片方だけ提出する場合は1ファイル，両方を提出する場合は2ファイルを同じZIPに入れる．
+
+| 提出する課題 | ZIPに入れるファイル | `README.md` に追記する内容 |
+| --- | --- | --- |
+| 発展的課題1 | `shrinking_target.py` | 得点0・1・5・6の半径と，クリア・再挑戦の確認結果 |
+| 発展的課題2 | `timed_target.py` | 時間切れ・時間内クリア・再挑戦で行った操作と確認結果 |
+
+発展的課題の記録は通常課題の `README.md` に追記する．通常課題の `my_click_game.py` と `README.md` はZIPに入れず，個別に提出する．
+
+**ターミナルでのZIPの作成**
+
+まず `12` フォルダへ移動する．
+
+```sh
+cd ~/Fresh2/12
+```
+
+提出する課題に合わせて次のうち**1行だけ**を実行する．作り直すときは既存のZIPを別のフォルダに移しておく．
+
+```sh
+# 発展的課題1のみ
+zip advanced12.zip shrinking_target.py
+
+# 発展的課題2のみ
+zip advanced12.zip timed_target.py
+
+# 両方の発展的課題
+zip advanced12.zip shrinking_target.py timed_target.py
+```
+
+提出前に `unzip -l` で中身を一覧表示し，選んだ課題のファイルだけが入っていることを確認する．
+
+```sh
+unzip -l advanced12.zip
+```
