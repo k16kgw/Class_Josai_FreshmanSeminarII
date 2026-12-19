@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="530" viewBox="0 0 900 530" role="img" aria-labelledby="title desc">
+  <title id="title">角に接する円と中心を置ける範囲</title>
+  <desc id="desc">幅480ピクセル，高さ320ピクセルのCanvasに，左上と右下の角に接する半径18ピクセルの円を示す．破線は円の中心を置ける範囲．右側の拡大図では，左上の壁から円の中心までの横と縦の距離がどちらも半径である．</desc>
+  <defs>
+    <marker id="blue-arrow" markerWidth="8" markerHeight="8" refX="4" refY="4" orient="auto-start-reverse">
+      <path d="M 0 0 L 8 4 L 0 8 Z" fill="#35678e"/>
+    </marker>
+    <marker id="accent-arrow" markerWidth="8" markerHeight="8" refX="4" refY="4" orient="auto-start-reverse">
+      <path d="M 0 0 L 8 4 L 0 8 Z" fill="#b84e32"/>
+    </marker>
+  </defs>
+  <rect width="900" height="530" fill="#ffffff"/>
+  <g font-family="Hiragino Sans, Noto Sans CJK JP, sans-serif" fill="#182b3a">
+    <text x="450" y="35" text-anchor="middle" font-size="23">円が角に接するときの中心位置</text>
+    <text x="344" y="65" text-anchor="middle" font-size="17">Canvasの幅 480 px</text>
+    <text x="26" y="279" text-anchor="middle" font-size="17" transform="rotate(-90 26 279)">Canvasの高さ 320 px</text>
+  </g>
+  <line x1="88" y1="78" x2="600" y2="78" stroke="#35678e" stroke-width="1.8" marker-start="url(#blue-arrow)" marker-end="url(#blue-arrow)"/>
+  <line x1="58" y1="102" x2="58" y2="454" stroke="#35678e" stroke-width="1.8" marker-start="url(#blue-arrow)" marker-end="url(#blue-arrow)"/>
+  <rect x="80" y="102" width="528" height="352" fill="#f7fbfd" stroke="#35678e" stroke-width="3"/>
+  <rect x="100" y="122" width="488" height="312" fill="none" stroke="#b84e32" stroke-width="2" stroke-dasharray="8 7"/>
+  <circle cx="100" cy="122" r="20" fill="#f5d9d2" stroke="#b84e32" stroke-width="2.5"/>
+  <circle cx="588" cy="434" r="20" fill="#f5d9d2" stroke="#b84e32" stroke-width="2.5"/>
+  <circle cx="100" cy="122" r="4" fill="#b84e32"/>
+  <circle cx="588" cy="434" r="4" fill="#b84e32"/>
+  <g font-family="Hiragino Sans, Noto Sans CJK JP, sans-serif" fill="#182b3a" font-size="17">
+    <text x="137" y="157">左上で接する</text>
+    <text x="408" y="410">右下で接する</text>
+    <text x="344" y="495" text-anchor="middle" fill="#b84e32">破線は円の中心を置ける範囲</text>
+  </g>
+  <rect x="640" y="90" width="245" height="364" fill="#f7fbfd" stroke="#35678e" stroke-width="2"/>
+  <text x="762" y="123" text-anchor="middle" fill="#182b3a" font-size="18" font-family="Hiragino Sans, Noto Sans CJK JP, sans-serif">左上の角を拡大</text>
+  <path d="M 675 390 L 675 170 L 855 170" fill="none" stroke="#35678e" stroke-width="3"/>
+  <circle cx="745" cy="240" r="70" fill="#f5d9d2" stroke="#b84e32" stroke-width="3"/>
+  <circle cx="745" cy="240" r="5" fill="#b84e32"/>
+  <line x1="688" y1="240" x2="732" y2="240" stroke="#b84e32" stroke-width="2" marker-start="url(#accent-arrow)" marker-end="url(#accent-arrow)"/>
+  <line x1="745" y1="183" x2="745" y2="227" stroke="#b84e32" stroke-width="2" marker-start="url(#accent-arrow)" marker-end="url(#accent-arrow)"/>
+  <g font-family="Hiragino Sans, Noto Sans CJK JP, sans-serif" fill="#182b3a" text-anchor="middle">
+    <text x="762" y="350" font-size="18">両方向とも 18 px</text>
+    <text x="762" y="381" font-size="16">壁から中心まで</text>
+    <text x="762" y="406" font-size="16">半径分の距離</text>
+  </g>
+</svg>

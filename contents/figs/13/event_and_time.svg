@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="880" height="410" viewBox="0 0 880 410" role="img" aria-labelledby="title desc">
   <title id="title">マウス移動と時間経過のイベント処理</title>
-  <desc id="desc">マウス移動と30ミリ秒後に予約した処理が同じイベントループに入り，一つずつ状態を更新する．tickは処理後に次のtickを予約する．マウス操作がなくても障害物が動く．</desc>
+  <desc id="desc">マウス移動が通知されたとき，または予約したtickの実行時刻に達したとき，イベントループが対応する処理を実行する．円の位置を更新した後はイベントループに戻り，ウィンドウを閉じるまで次のイベントを待つ．tickは次のtickを予約する．</desc>
   <rect width="880" height="410" fill="white"/>
   <text x="440" y="40" fill="#182b3a" text-anchor="middle" font-size="23" font-family="Hiragino Sans, Noto Sans CJK JP, sans-serif">入力と時間経過を一つずつ処理</text>
   <g fill="#eaf3f9" stroke="#35678e" stroke-width="2">
@@ -16,21 +16,26 @@
   <line x1="300" y1="263" x2="300" y2="216" stroke="#35678e" stroke-width="2.5"/>
   <line x1="300" y1="216" x2="333" y2="216" stroke="#35678e" stroke-width="2.5"/>
   <line x1="564" y1="195" x2="653" y2="195" stroke="#35678e" stroke-width="2.5"/>
+  <path d="M756 251 V337 H453 V260" fill="none" stroke="#b84e32" stroke-width="2.5"/>
   <g fill="#35678e">
     <path d="M342 177 L330 171 L330 183 Z"/>
     <path d="M342 216 L330 210 L330 222 Z"/>
     <path d="M662 195 L650 189 L650 201 Z"/>
   </g>
+  <path d="M453 251 L447 263 L459 263 Z" fill="#b84e32"/>
   <g font-family="Hiragino Sans, Noto Sans CJK JP, sans-serif" text-anchor="middle" fill="#182b3a">
     <text x="145" y="121" font-size="19">マウスの移動</text>
     <text x="145" y="150" font-size="17" fill="#b84e32">&lt;Motion&gt;</text>
-    <text x="145" y="256" font-size="19">定期処理 tick</text>
-    <text x="145" y="285" font-size="17" fill="#b84e32">次回を1回予約</text>
+    <text x="300" y="107" font-size="13" fill="#35678e">移動を通知</text>
+    <text x="145" y="256" font-size="19">予約済みの tick</text>
+    <text x="145" y="285" font-size="17" fill="#b84e32">約30ミリ秒後</text>
+    <text x="300" y="245" font-size="13" fill="#35678e">時刻に到達</text>
     <text x="453" y="185" font-size="20" font-weight="bold">イベントループ</text>
     <text x="453" y="219" font-size="16">届いた処理を順に実行</text>
     <text x="756" y="185" font-size="20" font-weight="bold">状態と画面</text>
-    <text x="756" y="219" font-size="16">位置・時間を更新</text>
+    <text x="756" y="219" font-size="16">円の位置を更新</text>
+    <text x="605" y="317" font-size="16" fill="#b84e32">処理後は次のイベントを待つ</text>
     <text x="443" y="374" font-size="18">tick は約30ミリ秒後の処理を予約し直す</text>
-    <text x="443" y="400" font-size="17">マウス操作がなくても障害物は動く</text>
+    <text x="443" y="400" font-size="17">ウィンドウを閉じるまでマウス移動にも応答する</text>
   </g>
 </svg>
