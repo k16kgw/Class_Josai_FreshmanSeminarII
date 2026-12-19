@@ -553,7 +553,7 @@ python3 avoid_game.py
 3. ゲームオーバー後にマウスを動かし，もう一度ボタンを押して動作を確認せよ．クリアできた場合はクリア後の動作も確認せよ．
 ```
 
-````{visible-answer} 解答例
+````{hidden-answer} 解答例
 **Markdownセルの記入例**
 
 ```md
@@ -574,7 +574,7 @@ python3 avoid_game.py
 3. 中心の $y$ 座標が20，$y$ 方向の速度が-60の場合．
 ```
 
-````{visible-answer} 解答例
+````{hidden-answer} 解答例
 **Markdownセルの記入例**
 
 ```md
@@ -600,7 +600,7 @@ python3 avoid_game.py
 開始から15秒以上経過した判定時点に接触した場合の終了状態も答えよ．
 ```
 
-````{visible-answer} 解答例
+````{hidden-answer} 解答例
 **Markdownセルの記入例**
 
 ```md
@@ -626,7 +626,7 @@ python3 avoid_game.py
 3. 再実行して赤い円の大きさ，時間表示の目標，ゲーム終了後と再挑戦の動作を確認せよ．変更後の円の直径，接触する中心間距離，中心の許容範囲を答えよ．
 ```
 
-````{visible-answer} 解答例
+````{hidden-answer} 解答例
 **Markdownセルの記入例**
 
 ```md
@@ -877,7 +877,7 @@ python3 -c 'from speed_avoid import speed_factor; print([speed_factor(t) for t i
 [1.0, 1.0, 1.5, 1.5, 2.0]
 ```
 
-````{visible-answer} 発展的課題1の解答例
+````{hidden-answer} 発展的課題1の解答例
 `avoid_game_before.py` からの変更箇所は次のとおりである．`-` は削除行，`+` は追加行である．
 
 ```diff
@@ -924,7 +924,7 @@ python3 -c 'from speed_avoid import speed_factor; print([speed_factor(t) for t i
 
 アイテムは中心座標のリストとして保持できる．判定する中心間距離の上限は，青い円とアイテムの半径の和 $12+8=20$ である．リストから取得済みの要素を削除する場合は，`items[:]` で作ったコピーを走査すると元のリストを安全に更新できる．
 
-````{visible-answer} 発展的課題2の解答例
+````{hidden-answer} 発展的課題2の解答例
 `avoid_game_before.py` からの変更箇所は次のとおりである．`-` は削除行，`+` は追加行である．
 
 ```diff
