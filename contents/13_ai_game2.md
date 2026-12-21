@@ -811,7 +811,7 @@ python3 main.py
 
 ### 作成例（タイピングゲーム）
 
-教員が生成AI (Claude Code) を活用して制作した[タイピングゲーム](https://seminar.k16kgw.com/daken-dojo/)を作成例として示す．実際に操作し，入力によって画面と結果がどう変わるかを観察する．個人課題では各自で目的とルールを設計する．
+教員が生成AI (Claude Code) を活用して制作した[タイピングゲーム](https://seminar.k16kgw.com/daken-dojo/)を作成例として示す．
 
 ### 提出方法
 
